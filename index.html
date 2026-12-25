@@ -1,0 +1,2524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VEX — Medical Video Production</title>
+    <meta name="description" content="VEX produces cinematic medical video for clinics, medical centers and hospitals in Egypt — reels, doctor interviews and campaigns, shot at your clinic.">
+    <link rel="canonical" href="https://vexvisuals.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="VEX">
+    <meta property="og:title" content="VEX — Medical Video Production">
+    <meta property="og:description" content="Cinematic medical video for clinics, medical centers and hospitals. Reels, interviews and campaigns, shot at your clinic.">
+    <meta property="og:url" content="https://vexvisuals.com/">
+    <meta name="theme-color" content="#F4F4F2">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20100%22%3E%3Crect%20width%3D%22120%22%20height%3D%22100%22%20fill%3D%22%23F4F4F2%22%2F%3E%3Cpath%20fill%3D%22%23111111%22%20d%3D%22M22%2014C24.5%2014%2026.8%2025%2035%2044C42.2%2060.5%2049.5%2068%2057%2068C66.5%2068%2079%2056%2089%2045C90.5%2043.3%2089.8%2041.2%2087.5%2042.2C77.5%2046.8%2066.5%2055.5%2056.5%2056.2C47.5%2056.8%2039%2045%2031.5%2029C27.2%2019.5%2024%2014%2022%2014Z%22%2F%3E%3Cpath%20fill%3D%22%23111111%22%20d%3D%22M62%2056.5L88.5%2018C90.5%2015%2093.8%2014.5%2096.2%2016.5C98.8%2018.8%2099.5%2024.5%2098.2%2031C97.2%2035.8%2095.5%2040%2094.2%2042.5C93.5%2043.8%2092.2%2043.2%2092.6%2041.6C94.2%2035%2095.5%2027.5%2094%2023.2C93%2020.5%2091.2%2020.2%2089.2%2023.2L66.5%2057.2L62%2056.5Z%22%2F%3E%3C%2Fsvg%3E">
+<!-- Tailwind compiled inline: no CDN, renders with no network -->
+
+    <style>
+        /* Base Setup & Theme Variables */
+        :root {
+            --bg-paper: #F4F4F2;
+            --bg-surface: #ECECE9;
+            --ink: #111111;
+            --muted: #6E6E6E;
+            --grid-color: rgba(0, 0, 0, 0.06);
+            --header-bg: rgba(244, 244, 242, 0.78);
+            --blob-from: rgba(0, 0, 0, 0.14);
+            --blob-via: rgba(115, 115, 115, 0.18);
+            --ribbon-a: rgba(255, 255, 255, 0.30);
+            --ribbon-b: rgba(255, 255, 255, 0.02);
+            --ribbon-c: rgba(255, 255, 255, 0.24);
+            --input-bg: rgba(255, 255, 255, 0.72);
+            --input-focus: #FFFFFF;
+        }
+
+        html.dark {
+            --bg-paper: #0A0A0A;
+            --bg-surface: #141414;
+            --ink: #F4F4F2;
+            --muted: #888888;
+            --grid-color: rgba(255, 255, 255, 0.08);
+            --header-bg: rgba(10, 10, 10, 0.78);
+            --blob-from: rgba(255, 255, 255, 0.09);
+            --blob-via: rgba(160, 160, 160, 0.06);
+            --ribbon-a: rgba(255, 255, 255, 0.07);
+            --ribbon-b: rgba(255, 255, 255, 0.01);
+            --ribbon-c: rgba(255, 255, 255, 0.05);
+            --input-bg: rgba(20, 20, 20, 0.85);
+            --input-focus: #1C1C1C;
+        }
+
+        body {
+            background-color: var(--bg-paper);
+            color: var(--ink);
+            font-family: 'Inter', 'Cairo', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1), color 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Arabic RTL Font Refinement */
+        html[dir="rtl"] body {
+            font-family: 'Cairo', 'Inter', sans-serif;
+        }
+        /* -------------------------------------------------------
+         * Analog Film Grain, Architectural Grid & Ambient Silhouette
+         * ------------------------------------------------------- */
+        .film-grain {
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            pointer-events: none;
+            opacity: 0.045;
+            mix-blend-mode: multiply;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 180px 180px;
+        }
+        html.dark .film-grain {
+            opacity: 0.07;
+            mix-blend-mode: screen;
+        }
+
+        .swiss-grid-lines {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .swiss-grid-lines > div {
+            flex: 1 1 0;
+            border-right: 1px solid var(--grid-color);
+        }
+        .swiss-grid-lines > div:first-child {
+            border-left: 1px solid var(--grid-color);
+        }
+
+        .organic-silhouette {
+            background: radial-gradient(ellipse at 50% 42%, var(--blob-from) 0%, var(--blob-via) 44%, transparent 72%);
+            filter: blur(38px);
+            animation: silhouetteDrift 18s ease-in-out infinite;
+            will-change: transform;
+        }
+        @keyframes silhouetteDrift {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -52%) scale(1.045); }
+        }
+
+        /* Navigation Link Base State */
+        .nav-link {
+            color: var(--muted);
+            transition: color 0.3s ease;
+        }
+
+        /* Phone-width refinements (keeps the Swiss grid intact on small screens) */
+        @media (max-width: 639px) {
+            p[data-i18n="heroTrustLine"] {
+                display: block;
+            }
+            p[data-i18n="heroTrustLine"] > span:first-child {
+                margin-inline-end: 0.5rem;
+                vertical-align: middle;
+            }
+        }
+        /* Footer social icons: hairline outline, muted to ink */
+        .footer-social {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            transition: color 150ms ease;
+        }
+        .footer-social:hover { color: var(--ink); }
+        .footer-social:focus-visible { color: var(--ink); outline: 1px solid var(--ink); outline-offset: 4px; }
+
+        /* Hero statement line: we come to your clinic */
+        .hero-clinic-line {
+            font-size: 1.0625rem;
+            line-height: 1.35;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            text-wrap: balance;
+        }
+        @media (min-width: 640px) {
+            .hero-clinic-line { font-size: 1.375rem; }
+        }
+        @media (min-width: 1024px) {
+            .hero-clinic-line { font-size: 1.625rem; letter-spacing: -0.02em; }
+        }
+        html[dir="rtl"] p.hero-clinic-line { letter-spacing: 0; line-height: 1.55; max-width: 46rem; }
+
+        /* Experimental Glass / Motion-Blur Typography Effect */
+        .blur-focal-word {
+            position: relative;
+            display: inline-block;
+            color: var(--ink);
+            filter: blur(5.5px);
+            opacity: 0.72;
+            letter-spacing: -0.02em;
+            transition: filter 0.75s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), color 0.45s ease;
+            cursor: default;
+            will-change: filter, opacity;
+        }
+
+        /* Reveal on Hover or when active class is toggled */
+        .hero-headline:hover .blur-focal-word,
+        .blur-focal-word:hover,
+        .blur-focal-word.is-focused {
+            filter: blur(0px);
+            opacity: 1;
+        }
+
+        /* Subtle vertical frosted glass strip mimicking Vitrium Opus poster */
+        .glass-ribbon {
+            background: linear-gradient(90deg, var(--ribbon-a) 0%, var(--ribbon-b) 50%, var(--ribbon-c) 100%);
+            backdrop-filter: blur(1px);
+            -webkit-backdrop-filter: blur(1px);
+        }
+
+        /* Continuous Scroll Layout — every section lives on one page */
+        .page-view {
+            position: relative;
+            scroll-margin-top: 92px;
+        }
+        @media (max-width: 640px) {
+            .page-view {
+                scroll-margin-top: 76px;
+            }
+        }
+        /* The hero still fills the first screen, everything else flows naturally */
+        #view-home {
+            min-height: calc(100vh - 5rem);
+        }
+        @media (max-width: 640px) {
+            #view-home {
+                min-height: calc(100vh - 4rem);
+            }
+        }
+        /* Scroll progress hairline */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            inset-inline-start: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--ink);
+            transform: scaleX(0);
+            transform-origin: left center;
+            opacity: 0.8;
+            z-index: 50;
+            pointer-events: none;
+        }
+        [dir="rtl"] .scroll-progress {
+            transform-origin: right center;
+        }
+
+        /* Active Nav Indicator */
+        .nav-link.active {
+            color: var(--ink);
+        }
+        .nav-link.active::after {
+            width: 100% !important;
+        }
+
+        /* Theme Surface Helpers */
+        .theme-header {
+            background-color: var(--header-bg);
+            transition: background-color 0.45s ease, border-color 0.45s ease;
+        }
+        .theme-input {
+            background-color: var(--input-bg);
+            color: var(--ink);
+            border-color: var(--grid-color);
+        }
+        .theme-input:focus {
+            background-color: var(--input-focus);
+            border-color: var(--ink);
+        }
+
+        /* -------------------------------------------------------
+         * Kinetic Text Marquee & Soft Motion Blur Animations
+         * ------------------------------------------------------- */
+        @keyframes kineticScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .kinetic-track {
+            display: flex;
+            width: max-content;
+            animation: kineticScroll 32s linear infinite;
+            will-change: transform;
+        }
+        .kinetic-track:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes kineticFadeUpBlur {
+            0% {
+                opacity: 0;
+                filter: blur(10px);
+                transform: translateY(18px);
+            }
+            100% {
+                opacity: 1;
+                filter: blur(0px);
+                transform: translateY(0);
+            }
+        }
+        .kinetic-reveal {
+            animation: kineticFadeUpBlur 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        .kinetic-delay-1 { animation-delay: 0.08s; }
+        .kinetic-delay-2 { animation-delay: 0.18s; }
+        .kinetic-delay-3 { animation-delay: 0.28s; }
+
+        /* Reels Showcase Motion Blur & Transition */
+        .reel-stage-card {
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+                        filter 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                        opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform, filter, opacity;
+        }
+        .reel-stage-card.is-transitioning-next {
+            opacity: 0.15;
+            filter: blur(14px);
+            transform: translateX(-28px) scale(0.95);
+        }
+        .reel-stage-card.is-transitioning-prev {
+            opacity: 0.15;
+            filter: blur(14px);
+            transform: translateX(28px) scale(0.95);
+        }
+
+        /* Subtle Ambient Side Reel Blur */
+        .reel-preview-side {
+            filter: blur(4.5px) grayscale(40%);
+            opacity: 0.42;
+            transform: scale(0.84);
+            transition: all 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+        }
+        .reel-preview-side:hover {
+            filter: blur(1px) grayscale(0%);
+            opacity: 0.78;
+            transform: scale(0.88);
+        }
+
+        /* Smooth Kinetic Floating Text */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float-slow {
+            animation: gentleFloat 6s ease-in-out infinite;
+        }
+        .theme-input.is-invalid {
+            border-color: var(--ink);
+            box-shadow: inset 0 0 0 1px var(--ink);
+        }
+        /* Custom Modal Backdrop */
+        .modal-backdrop {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* -------------------------------------------------------
+         * Intro welcome screen: film behind the VEX lockup
+         * ------------------------------------------------------- */
+        #vexPreloader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background-color: #0A0A0A;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: opacity 0.70s cubic-bezier(0.37, 0, 0.63, 1),
+                        visibility 0.70s linear;
+        }
+        #vexPreloader.is-done {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .pre-film {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+        .pre-scrim {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background:
+                radial-gradient(64% 46% at 50% 51%, rgba(10,10,10,0.60) 0%, rgba(10,10,10,0.50) 38%, rgba(10,10,10,0.26) 70%, rgba(10,10,10,0) 100%),
+                radial-gradient(130% 95% at 50% 45%, rgba(10,10,10,0) 30%, rgba(10,10,10,0.30) 100%),
+                linear-gradient(180deg, rgba(10,10,10,0.30) 0%, rgba(10,10,10,0.12) 45%, rgba(10,10,10,0.42) 100%);
+        }
+        .pre-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: clamp(16px, 2.2vh, 28px);
+            padding: 0 24px;
+            color: #F4F4F2;
+            text-align: center;
+        }
+        .pre-mark {
+            display: block;
+            width: clamp(95px, 10.4vw, 150px);
+            height: auto;
+            /* arrives first: out of soft blur into sharp focus */
+            --blur0: 12px;
+            animation: preMarkIn 800ms cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        .pre-line {
+            font-family: 'Space Mono', ui-monospace, monospace;
+            font-weight: 500;
+            font-size: clamp(24px, 4.8vw, 58px);
+            line-height: 1.1;
+            letter-spacing: 0.24em;
+            text-indent: 0.24em;
+            text-transform: uppercase;
+            color: rgba(231, 227, 217, 0.90);
+            /* a soft halo, so the white holds where the film is bright,
+               without putting a visible dark shape behind it */
+            text-shadow: 0 1px 14px rgba(10,10,10,0.70), 0 0 34px rgba(10,10,10,0.55);
+            /* follows the mark a beat later: out of soft blur into sharp focus */
+            --blur0: 10px;
+            animation: preLineIn 700ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both;
+        }
+        @keyframes preMarkIn {
+            0%   { opacity: 0; filter: blur(var(--blur0)) drop-shadow(0 0 12px rgba(10,10,10,0.60)); }
+            100% { opacity: 1; filter: blur(0px) drop-shadow(0 0 12px rgba(10,10,10,0.60)); }
+        }
+        @keyframes preLineIn {
+            0%   { opacity: 0; filter: blur(var(--blur0)); }
+            100% { opacity: 1; filter: blur(0px); }
+        }
+        /* a phone screen is small enough that the same blur reads as a smudge:
+           cap the starting blur so it still resolves into focus, just sooner */
+        @media (max-width: 600px) {
+            .pre-mark { --blur0: 7px; }
+            .pre-line { --blur0: 6px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            /* the film stays: it is the background of the lockup, and hiding it
+               left a black screen. What the setting removes is the blur motion. */
+            .pre-mark, .pre-line { animation: none; opacity: 1; transform: none; filter: none; }
+        }
+
+        /* -------------------------------------------------------
+         * Custom Magnetic Cursor (Desktop Pointer Devices Only)
+         * ------------------------------------------------------- */
+        @media (pointer: fine) {
+            body.has-custom-cursor,
+            body.has-custom-cursor a,
+            body.has-custom-cursor button,
+            body.has-custom-cursor input,
+            body.has-custom-cursor select {
+                cursor: none !important;
+            }
+            .vex-cursor-dot,
+            .vex-cursor-ring {
+                position: fixed;
+                top: 0;
+                left: 0;
+                pointer-events: none;
+                z-index: 10000;
+                border-radius: 9999px;
+                transform: translate(-50%, -50%);
+                opacity: 0;
+                transition: opacity 0.25s ease,
+                            width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                            height 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                            background-color 0.3s ease,
+                            border-color 0.3s ease;
+                will-change: transform, width, height;
+            }
+            .vex-cursor-dot {
+                width: 6px;
+                height: 6px;
+                background-color: var(--ink);
+            }
+            .vex-cursor-ring {
+                width: 34px;
+                height: 34px;
+                border: 1px solid var(--ink);
+                opacity: 0.45;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-family: 'Space Mono', monospace;
+                font-size: 8px;
+                letter-spacing: 0.14em;
+                text-transform: uppercase;
+                color: var(--paper);
+            }
+            .vex-cursor-ring.is-hovering {
+                width: 54px;
+                height: 54px;
+                background-color: rgba(17, 17, 17, 0.08);
+                border-color: var(--ink);
+            }
+            html.dark .vex-cursor-ring.is-hovering {
+                background-color: rgba(244, 244, 242, 0.12);
+            }
+            .vex-cursor-ring.is-reel {
+                width: 68px;
+                height: 68px;
+                background-color: var(--ink);
+                border-color: var(--ink);
+                opacity: 0.92;
+            }
+            .vex-cursor-dot.is-hidden {
+                opacity: 0 !important;
+            }
+        }
+    
+        /* Reels: poster frame and click-to-play stage */
+        .reel-poster { object-fit: cover; object-position: center; transition: opacity .35s ease; }
+        .reel-scrim { transition: opacity .35s ease; }
+        .reel-stage-card .reel-caption { transition: opacity .3s ease; }
+        .reel-stage-card.is-playing .reel-poster,
+        .reel-stage-card.is-playing .reel-scrim,
+        .reel-stage-card.is-playing .reel-caption,
+        .reel-stage-card.is-playing .reel-play { opacity: 0; pointer-events: none; }
+        #activeReelFrameSlot { position: absolute; inset: 0; z-index: 5; background: transparent; pointer-events: none; }
+        .reel-stage-card.is-playing #activeReelFrameSlot { pointer-events: auto; background: #000; }
+        #activeReelFrameSlot iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+        /* Touch devices have no hover: keep the headline sharp and drop the hint */
+        @media (hover: none), (pointer: coarse) {
+            .blur-focal-word {
+                filter: none !important;
+                opacity: 1 !important;
+            }
+            .hover-hint { display: none !important; }
+        }
+
+        /* Phone header: logo and nav each get their own row, nothing overlaps */
+        @media (max-width: 560px) {
+            .vex-header-inner {
+                height: auto !important;
+                flex-wrap: wrap;
+                row-gap: 0.55rem;
+                padding-top: 0.6rem;
+                padding-bottom: 0.6rem;
+            }
+            .vex-header-inner nav {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                gap: 1.1rem;
+            }
+            .vex-header-logo { flex-shrink: 0; }
+            .vex-header-tools { flex-shrink: 0; margin-inline-start: auto; }
+        }
+
+        /* Phone: the oversized decorative watermark can push the RTL layout sideways */
+        @media (max-width: 560px) {
+            .vex-watermark { display: none !important; }
+        }
+
+        /* Phone: the badge + status line stack instead of fighting for one row */
+        @media (max-width: 560px) {
+            .badge-row {
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                gap: 0.5rem !important;
+            }
+            .badge-row > * { max-width: 100% !important; }
+        }
+
+        /* Phone: section badges wrap instead of running off the edge (RTL especially) */
+        @media (max-width: 560px) {
+            [data-i18n$="Badge"] {
+                letter-spacing: 0.05em;
+                max-width: 100%;
+                white-space: normal;
+                line-height: 1.5;
+            }
+        }
+</style>
+<style id="tw-compiled">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,Cairo,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:Space Mono,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.inset-x-0{left:0;right:0}.bottom-0{bottom:0}.left-1{left:.25rem}.left-1\/2{left:50%}.left-4{left:1rem}.right-4{right:1rem}.right-5{right:1.25rem}.right-\[-6vw\]{right:-6vw}.top-0{top:0}.top-1{top:.25rem}.top-1\/2{top:50%}.top-4{top:1rem}.top-5{top:1.25rem}.top-\[14vh\]{top:14vh}.z-0{z-index:0}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.-mx-5{margin-left:-1.25rem;margin-right:-1.25rem}.mx-auto{margin-left:auto;margin-right:auto}.my-4{margin-top:1rem;margin-bottom:1rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-10{margin-bottom:2.5rem}.mb-12{margin-bottom:3rem}.mb-14{margin-bottom:3.5rem}.mb-16{margin-bottom:4rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-7{margin-bottom:1.75rem}.mb-8{margin-bottom:2rem}.mt-0{margin-top:0}.mt-12{margin-top:3rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-7{margin-top:1.75rem}.mt-8{margin-top:2rem}.mt-\[9px\]{margin-top:9px}.mt-auto{margin-top:auto}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.aspect-\[9\/16\]{aspect-ratio:9/16}.h-1{height:.25rem}.h-1\.5{height:.375rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-3{height:.75rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[18px\]{height:18px}.h-\[2px\]{height:2px}.h-\[520px\]{height:520px}.h-auto{height:auto}.h-full{height:100%}.max-h-\[92vh\]{max-height:92vh}.min-h-\[260px\]{min-height:260px}.min-h-screen{min-height:100vh}.w-1{width:.25rem}.w-1\.5{width:.375rem}.w-1\/4{width:25%}.w-11{width:2.75rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-3{width:.75rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[18px\]{width:18px}.w-\[190px\]{width:190px}.w-\[270px\]{width:270px}.w-\[320px\]{width:320px}.w-\[420px\]{width:420px}.w-full{width:100%}.min-w-\[290px\]{min-width:290px}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-\[1500px\]{max-width:1500px}.max-w-\[1600px\]{max-width:1600px}.max-w-\[440px\]{max-width:440px}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1{--tw-translate-x:-0.25rem}.-translate-x-1,.-translate-x-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-y-1{--tw-translate-y:-0.25rem}.-translate-y-1,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.translate-x-0{--tw-translate-x:0px}.translate-x-0,.translate-x-0\.5{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-x-0\.5{--tw-translate-x:0.125rem}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-10{gap:2.5rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-3\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.875rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.875rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.self-center{align-self:center}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.text-wrap{text-wrap:wrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[24px\]{border-radius:24px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-sm{border-radius:.125rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-gridline{border-color:var(--grid-color)}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.border-white\/15{border-color:hsla(0,0%,100%,.15)}.border-white\/20{border-color:hsla(0,0%,100%,.2)}.border-white\/30{border-color:hsla(0,0%,100%,.3)}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-black\/45{background-color:rgba(0,0,0,.45)}.bg-black\/50{background-color:rgba(0,0,0,.5)}.bg-current{background-color:currentColor}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-ink{background-color:var(--ink)}.bg-neutral-900{--tw-bg-opacity:1;background-color:rgb(23 23 23/var(--tw-bg-opacity,1))}.bg-paper{background-color:var(--bg-paper)}.bg-paperDark{background-color:var(--bg-surface)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/15{background-color:hsla(0,0%,100%,.15)}.bg-white\/25{background-color:hsla(0,0%,100%,.25)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.bg-gradient-to-t{background-image:linear-gradient(to top,var(--tw-gradient-stops))}.from-black{--tw-gradient-from:#000 var(--tw-gradient-from-position);--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-black\/60{--tw-gradient-from:rgba(0,0,0,.6) var(--tw-gradient-from-position);--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-black\/90{--tw-gradient-from:rgba(0,0,0,.9) var(--tw-gradient-from-position);--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-neutral-800{--tw-gradient-from:#262626 var(--tw-gradient-from-position);--tw-gradient-to:rgba(38,38,38,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-black{--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#000 var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-black\/45{--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),rgba(0,0,0,.45) var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-neutral-900{--tw-gradient-to:hsla(0,0%,9%,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#171717 var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),transparent var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-black{--tw-gradient-to:#000 var(--tw-gradient-to-position)}.to-black\/25{--tw-gradient-to:rgba(0,0,0,.25) var(--tw-gradient-to-position)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.object-cover{-o-object-fit:cover;object-fit:cover}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-7{padding:1.75rem}.p-8{padding:2rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.px-8{padding-left:2rem;padding-right:2rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-14{padding-top:3.5rem;padding-bottom:3.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-20{padding-top:5rem;padding-bottom:5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-1{padding-bottom:.25rem}.pb-1\.5{padding-bottom:.375rem}.pb-10{padding-bottom:2.5rem}.pb-16{padding-bottom:4rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pb-6{padding-bottom:1.5rem}.pt-12{padding-top:3rem}.pt-14{padding-top:3.5rem}.pt-5{padding-top:1.25rem}.pt-6{padding-top:1.5rem}.pt-9{padding-top:2.25rem}.text-center{text-align:center}.text-start{text-align:start}.font-mono{font-family:Space Mono,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-\[1\.02\]{line-height:1.02}.leading-\[1\.04\]{line-height:1.04}.leading-\[1\.05\]{line-height:1.05}.leading-\[1\.06\]{line-height:1.06}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-\[-0\.035em\]{letter-spacing:-.035em}.tracking-\[-0\.03em\]{letter-spacing:-.03em}.tracking-\[-0\.045em\]{letter-spacing:-.045em}.tracking-\[-0\.04em\]{letter-spacing:-.04em}.tracking-\[0\.14em\]{letter-spacing:.14em}.tracking-\[0\.18em\]{letter-spacing:.18em}.tracking-\[0\.1em\]{letter-spacing:.1em}.tracking-\[0\.22em\]{letter-spacing:.22em}.tracking-\[0\.28em\]{letter-spacing:.28em}.tracking-\[0\.2em\]{letter-spacing:.2em}.tracking-\[0\.34em\]{letter-spacing:.34em}.tracking-\[0\.35em\]{letter-spacing:.35em}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-ink{color:var(--ink)}.text-muted{color:var(--muted)}.text-paper{color:var(--bg-paper)}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-white\/40{color:hsla(0,0%,100%,.4)}.text-white\/45{color:hsla(0,0%,100%,.45)}.text-white\/50{color:hsla(0,0%,100%,.5)}.text-white\/55{color:hsla(0,0%,100%,.55)}.text-white\/60{color:hsla(0,0%,100%,.6)}.text-white\/70{color:hsla(0,0%,100%,.7)}.text-white\/80{color:hsla(0,0%,100%,.8)}.text-white\/85{color:hsla(0,0%,100%,.85)}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-60{opacity:.6}.opacity-\[0\.03\]{opacity:.03}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.outline-none{outline:2px solid transparent;outline-offset:2px}.outline{outline-style:solid}.\!ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color)!important;--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color)!important;box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)!important}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.blur{--tw-blur:blur(8px)}.blur,.grayscale{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.grayscale{--tw-grayscale:grayscale(100%)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-blur-md,.backdrop-blur-sm{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.duration-500{transition-duration:.5s}.duration-700{transition-duration:.7s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.selection\:bg-ink ::-moz-selection{background-color:var(--ink)}.selection\:bg-ink ::selection{background-color:var(--ink)}.selection\:text-paper ::-moz-selection{color:var(--bg-paper)}.selection\:text-paper ::selection{color:var(--bg-paper)}.selection\:bg-ink::-moz-selection{background-color:var(--ink)}.selection\:bg-ink::selection{background-color:var(--ink)}.selection\:text-paper::-moz-selection{color:var(--bg-paper)}.selection\:text-paper::selection{color:var(--bg-paper)}.after\:absolute:after{content:var(--tw-content);position:absolute}.after\:bottom-0:after{content:var(--tw-content);bottom:0}.after\:left-0:after{content:var(--tw-content);left:0}.after\:h-\[1px\]:after{content:var(--tw-content);height:1px}.after\:w-0:after{content:var(--tw-content);width:0}.after\:bg-ink:after{content:var(--tw-content);background-color:var(--ink)}.after\:transition-all:after{content:var(--tw-content);transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.after\:duration-300:after{content:var(--tw-content);transition-duration:.3s}.after\:content-\[\'\'\]:after{--tw-content:"";content:var(--tw-content)}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-black\/70:hover{background-color:rgba(0,0,0,.7)}.hover\:bg-ink:hover{background-color:var(--ink)}.hover\:bg-paperDark:hover{background-color:var(--bg-surface)}.hover\:bg-white\/25:hover{background-color:hsla(0,0%,100%,.25)}.hover\:text-ink:hover{color:var(--ink)}.hover\:text-paper:hover{color:var(--bg-paper)}.hover\:opacity-85:hover{opacity:.85}.hover\:after\:w-full:hover:after{content:var(--tw-content);width:100%}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-90:active{--tw-scale-x:.9;--tw-scale-y:.9}.active\:scale-90:active,.active\:scale-95:active{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95}.active\:scale-\[0\.98\]:active{--tw-scale-x:0.98;--tw-scale-y:0.98}.active\:scale-\[0\.98\]:active,.group:hover .group-hover\:translate-x-1{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:translate-x-1{--tw-translate-x:0.25rem}.group:hover .group-hover\:scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.dark\:opacity-\[0\.04\]:is(.dark *){opacity:.04}@media (min-width:640px){.sm\:col-span-1{grid-column:span 1/span 1}.sm\:col-span-4{grid-column:span 4/span 4}.sm\:col-span-7{grid-column:span 7/span 7}.sm\:-mx-8{margin-left:-2rem;margin-right:-2rem}.sm\:mb-10{margin-bottom:2.5rem}.sm\:mb-12{margin-bottom:3rem}.sm\:mb-16{margin-bottom:4rem}.sm\:mb-20{margin-bottom:5rem}.sm\:mb-24{margin-bottom:6rem}.sm\:mb-6{margin-bottom:1.5rem}.sm\:mb-7{margin-bottom:1.75rem}.sm\:mb-8{margin-bottom:2rem}.sm\:mt-16{margin-top:4rem}.sm\:mt-7{margin-top:1.75rem}.sm\:inline-flex{display:inline-flex}.sm\:h-12{height:3rem}.sm\:h-20{height:5rem}.sm\:h-8{height:2rem}.sm\:h-9{height:2.25rem}.sm\:h-\[640px\]{height:640px}.sm\:w-12{width:3rem}.sm\:w-20{width:5rem}.sm\:w-8{width:2rem}.sm\:w-9{width:2.25rem}.sm\:w-\[310px\]{width:310px}.sm\:w-\[460px\]{width:460px}.sm\:w-\[560px\]{width:560px}.sm\:min-w-\[330px\]{min-width:330px}.sm\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-start{align-items:flex-start}.sm\:items-end{align-items:flex-end}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:gap-3\.5{gap:.875rem}.sm\:gap-4{gap:1rem}.sm\:gap-6{gap:1.5rem}.sm\:gap-8{gap:2rem}.sm\:p-10{padding:2.5rem}.sm\:p-12{padding:3rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:px-7{padding-left:1.75rem;padding-right:1.75rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:py-12{padding-top:3rem;padding-bottom:3rem}.sm\:py-14{padding-top:3.5rem;padding-bottom:3.5rem}.sm\:py-16{padding-top:4rem;padding-bottom:4rem}.sm\:py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.sm\:py-20{padding-top:5rem;padding-bottom:5rem}.sm\:py-28{padding-top:7rem;padding-bottom:7rem}.sm\:py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.sm\:py-7{padding-top:1.75rem;padding-bottom:1.75rem}.sm\:pb-14{padding-bottom:3.5rem}.sm\:pb-24{padding-bottom:6rem}.sm\:pt-16{padding-top:4rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-6xl{font-size:3.75rem;line-height:1}.sm\:text-\[11px\]{font-size:11px}.sm\:text-\[13px\]{font-size:13px}.sm\:text-\[56px\]{font-size:56px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:.75rem;line-height:1rem}.sm\:tracking-\[0\.14em\]{letter-spacing:.14em}}@media (min-width:768px){.md\:inline-block{display:inline-block}.md\:flex{display:flex}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}}@media (min-width:1024px){.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-6{grid-column:span 6/span 6}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:-mx-12{margin-left:-3rem;margin-right:-3rem}.lg\:block{display:block}.lg\:w-\[220px\]{width:220px}.lg\:w-\[330px\]{width:330px}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:gap-12{gap:3rem}.lg\:gap-14{gap:3.5rem}.lg\:border-l{border-left-width:1px}.lg\:px-12{padding-left:3rem;padding-right:3rem}.lg\:py-20{padding-top:5rem;padding-bottom:5rem}.lg\:py-24{padding-top:6rem;padding-bottom:6rem}.lg\:pl-12{padding-left:3rem}.lg\:pl-14{padding-left:3.5rem}.lg\:text-7xl{font-size:4.5rem;line-height:1}.lg\:text-\[70px\]{font-size:70px}.lg\:text-\[74px\]{font-size:74px}.lg\:text-\[76px\]{font-size:76px}.lg\:text-\[78px\]{font-size:78px}.lg\:text-lg{font-size:1.125rem;line-height:1.75rem}}.rtl\:left-5:where([dir=rtl],[dir=rtl] *){left:1.25rem}.rtl\:right-auto:where([dir=rtl],[dir=rtl] *){right:auto}.rtl\:rotate-180:where([dir=rtl],[dir=rtl] *){--tw-rotate:180deg;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .rtl\:group-hover\:-translate-x-1:where([dir=rtl],[dir=rtl] *){--tw-translate-x:-0.25rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width:1024px){.rtl\:lg\:border-l-0:where([dir=rtl],[dir=rtl] *){border-left-width:0}.rtl\:lg\:border-r:where([dir=rtl],[dir=rtl] *){border-right-width:1px}.rtl\:lg\:pl-0:where([dir=rtl],[dir=rtl] *){padding-left:0}.rtl\:lg\:pr-12:where([dir=rtl],[dir=rtl] *){padding-right:3rem}.rtl\:lg\:pr-14:where([dir=rtl],[dir=rtl] *){padding-right:3.5rem}}</style>
+    <!-- Reel caption sizing: compiled Tailwind has no text-[12px] arbitrary class, so pin the phone size here -->
+    <style>
+        @media (max-width: 639px) {
+            #activeReelTitle { font-size: 11px; line-height: 1.45; }
+        }
+    </style>
+
+<style id="vxp-style">
+/* Vinyl player demo — brand-styled, isolated under .vxp- */
+.vxp-widget{
+  position:fixed; z-index:60; bottom:16px; inset-inline-end:16px;
+  width:332px; max-width:calc(100vw - 32px);
+  background:#0b0b0c; color:#f4efe9;
+  border:1px solid rgba(244,239,233,.16); border-radius:14px;
+  box-shadow:0 18px 48px rgba(0,0,0,.35);
+  padding:12px 12px 10px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  -webkit-tap-highlight-color:transparent;
+}
+.vxp-top{display:flex; align-items:center; gap:10px}
+.vxp-deck{position:relative; width:64px; height:64px; flex:0 0 auto}
+.vxp-record{
+  width:64px; height:64px; border-radius:50%; position:relative;
+  background:repeating-radial-gradient(circle at 50% 50%, #141416 0 1.5px, #1d1d20 1.5px 3px);
+  box-shadow:inset 0 0 0 1px rgba(244,239,233,.10), 0 2px 10px rgba(0,0,0,.5);
+  animation:vxp-spin 3.4s linear infinite; animation-play-state:paused;
+}
+.vxp-widget[data-playing="true"] .vxp-record{animation-play-state:running}
+.vxp-record::after{
+  content:"VEX"; position:absolute; inset:33%; border-radius:50%;
+  background:#f4efe9; color:#0b0b0c; font-size:8px; font-weight:700; letter-spacing:.12em;
+  display:flex; align-items:center; justify-content:center;
+}
+.vxp-arm{
+  position:absolute; top:-2px; inset-inline-end:-4px; width:2px; height:40px;
+  background:linear-gradient(#f4efe9,rgba(244,239,233,.35)); border-radius:2px;
+  transform-origin:top center; transform:rotate(22deg); transition:transform .5s ease;
+}
+.vxp-widget[data-playing="true"] .vxp-arm{transform:rotate(34deg)}
+@keyframes vxp-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.vxp-record{animation:none!important}}
+.vxp-meta{min-width:0; flex:1 1 auto}
+.vxp-kicker{display:block; font-size:9px; letter-spacing:.18em; text-transform:uppercase; color:rgba(244,239,233,.55)}
+.vxp-track{display:block; font-size:12.5px; line-height:1.3; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.vxp-artist{display:block; font-size:9.5px; color:rgba(244,239,233,.6); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.vxp-play{
+  flex:0 0 auto; width:34px; height:34px; border-radius:50%;
+  border:1px solid rgba(244,239,233,.35); background:transparent; color:#f4efe9;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+}
+.vxp-play:hover{background:rgba(244,239,233,.10)}
+.vxp-play svg{width:14px; height:14px}
+.vxp-progress{margin-top:10px}
+.vxp-range{
+  -webkit-appearance:none; appearance:none; width:100%; height:16px; background:transparent; cursor:pointer; display:block;
+}
+.vxp-range::-webkit-slider-runnable-track{height:2px; background:rgba(244,239,233,.22); border-radius:2px}
+.vxp-range::-moz-range-track{height:2px; background:rgba(244,239,233,.22); border-radius:2px}
+.vxp-range::-webkit-slider-thumb{-webkit-appearance:none; width:10px; height:10px; margin-top:-4px; border-radius:50%; background:#f4efe9; border:0}
+.vxp-range::-moz-range-thumb{width:10px; height:10px; border-radius:50%; background:#f4efe9; border:0}
+.vxp-range::-moz-range-progress{height:2px; background:#f4efe9}
+.vxp-times{display:flex; justify-content:space-between; font-size:9.5px; color:rgba(244,239,233,.55); margin-top:2px}
+.vxp-row{display:flex; align-items:center; gap:8px; margin-top:8px}
+.vxp-snd{
+  width:26px; height:26px; border-radius:50%; border:1px solid rgba(244,239,233,.28);
+  background:transparent; color:#f4efe9; display:flex; align-items:center; justify-content:center; cursor:pointer; flex:0 0 auto;
+}
+.vxp-snd svg{width:13px; height:13px}
+.vxp-vol{width:74px}
+.vxp-note{font-size:9px; color:rgba(244,239,233,.45); margin-inline-start:auto; letter-spacing:.04em}
+#vxp-sound-toggle{
+  width:32px; height:32px; border-radius:9999px; border:1px solid var(--gridline,#e2ddd7);
+  background:rgba(0,0,0,.03); color:currentColor; display:flex; align-items:center; justify-content:center; cursor:pointer;
+}
+#vxp-sound-toggle svg{width:15px; height:15px}
+@media (min-width:640px){#vxp-sound-toggle{width:36px; height:36px}}
+@media (max-width:600px){
+  body{padding-bottom:78px}
+  .vxp-widget{inset-inline-start:10px; inset-inline-end:10px; bottom:10px; width:auto; max-width:none;
+    padding:8px 12px calc(10px + env(safe-area-inset-bottom)); border-radius:999px}
+  .vxp-deck,.vxp-record{width:34px; height:34px}
+  .vxp-arm{display:none}
+  .vxp-kicker,.vxp-artist,.vxp-row{display:none}
+  .vxp-track{font-size:12px; margin-top:0}
+  .vxp-play{width:34px; height:34px}
+  .vxp-play svg{width:12px; height:12px}
+  .vxp-progress{margin:0; position:absolute; left:16px; right:16px; bottom:5px}
+  .vxp-range{height:6px}
+  .vxp-times{display:none}
+  .vxp-range::-webkit-slider-thumb{opacity:0}
+  .vxp-range::-moz-range-thumb{opacity:0}
+}
+</style>
+<style id="vxp-lite">#vexPreloader{display:none!important}.film-grain{display:none!important}</style>
+</head>
+<body class="relative min-h-screen flex flex-col justify-between selection:bg-ink selection:text-paper">
+
+    <!-- Scroll progress hairline (fills as you move down the page) -->
+    <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Intro welcome screen: the film plays behind the VEX lockup -->
+    <div id="vexPreloader" aria-hidden="true">
+        <video class="pre-film" id="vexPreloadFilm" muted playsinline aria-hidden="true"></video>
+        
+        <div class="pre-scrim"></div>
+        <div class="pre-content">
+            <img class="pre-mark" alt="" width="640" height="450">
+            <span class="pre-line">Welcome to VEX</span>
+        </div>
+    </div>
+
+    <!-- Custom Cursor Elements (Desktop) -->
+    <div id="vexCursorDot" class="vex-cursor-dot hidden" aria-hidden="true"></div>
+    <div id="vexCursorRing" class="vex-cursor-ring hidden" aria-hidden="true"></div>
+
+    <!-- Analog Film Grain Texture -->
+    <div class="film-grain" aria-hidden="true"></div>
+
+    <!-- Minimalist Architectural Grid Lines -->
+    <div class="swiss-grid-lines" aria-hidden="true">
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div class="hidden lg:block"></div>
+        <div class="hidden lg:block"></div>
+    </div>
+
+    <!-- Interactive Halftone / Dithered Abstract Background Canvas -->
+    <canvas id="halftoneCanvas" width="1" height="1" style="display:none" aria-hidden="true"></canvas>
+
+    <!-- Organic Blurred Monochrome Silhouette (Inspired by reference poster shadows) -->
+    <div id="silhouetteBlob" class="organic-silhouette fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[520px] sm:w-[460px] sm:h-[640px] rounded-full pointer-events-none z-0" aria-hidden="true"></div>
+
+    <!-- Subtle Oversized Official VEX Mark Watermark -->
+    <div class="vex-watermark fixed right-[-6vw] top-[14vh] w-[420px] sm:w-[560px] opacity-[0.03] dark:opacity-[0.04] pointer-events-none z-0 select-none text-ink" aria-hidden="true">
+        <svg viewBox="0 0 120 100" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+            <path d="M22 14C24.5 14 26.8 25 35 44C42.2 60.5 49.5 68 57 68C66.5 68 79 56 89 45C90.5 43.3 89.8 41.2 87.5 42.2C77.5 46.8 66.5 55.5 56.5 56.2C47.5 56.8 39 45 31.5 29C27.2 19.5 24 14 22 14Z"/>
+            <path d="M62 56.5L88.5 18C90.5 15 93.8 14.5 96.2 16.5C98.8 18.8 99.5 24.5 98.2 31C97.2 35.8 95.5 40 94.2 42.5C93.5 43.8 92.2 43.2 92.6 41.6C94.2 35 95.5 27.5 94 23.2C93 20.5 91.2 20.2 89.2 23.2L66.5 57.2L62 56.5Z"/>
+        </svg>
+    </div>
+
+    <!-- 1. TOP NAVIGATION BAR -->
+    <header class="relative z-30 w-full border-b border-gridline theme-header backdrop-blur-md sticky top-0">
+        <div class="vex-header-inner max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-12 h-16 sm:h-20 flex items-center justify-between">
+            
+            <!-- Left: Official VEX Logo (Inline SVG) -->
+            <button type="button" id="nav-home" onclick="navigateTo('home')" class="vex-header-logo flex items-center gap-3 group focus:outline-none text-ink cursor-pointer" aria-label="VEX Home">
+                <svg class="w-8 h-8 sm:w-9 sm:h-9 text-ink transition-transform duration-500 ease-out group-hover:scale-105" viewBox="0 0 120 100" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22 14C24.5 14 26.8 25 35 44C42.2 60.5 49.5 68 57 68C66.5 68 79 56 89 45C90.5 43.3 89.8 41.2 87.5 42.2C77.5 46.8 66.5 55.5 56.5 56.2C47.5 56.8 39 45 31.5 29C27.2 19.5 24 14 22 14Z"/>
+                    <path d="M62 56.5L88.5 18C90.5 15 93.8 14.5 96.2 16.5C98.8 18.8 99.5 24.5 98.2 31C97.2 35.8 95.5 40 94.2 42.5C93.5 43.8 92.2 43.2 92.6 41.6C94.2 35 95.5 27.5 94 23.2C93 20.5 91.2 20.2 89.2 23.2L66.5 57.2L62 56.5Z"/>
+                </svg>
+                <span class="text-lg sm:text-xl font-bold tracking-[0.28em] text-ink leading-none">
+                    VEX
+                </span>
+            </button>
+            <nav class="flex items-center gap-2 sm:gap-8 font-mono text-[10px] sm:text-xs uppercase tracking-[0.1em] sm:tracking-[0.14em]">
+                <button type="button" id="nav-about" onclick="navigateTo('about')" data-i18n="navAbout" class="nav-link hover:text-ink transition-colors duration-300 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-ink hover:after:w-full after:transition-all after:duration-300 cursor-pointer">
+                    About
+                </button>
+                <button type="button" id="nav-reels" onclick="navigateTo('reels')" data-i18n="navReels" class="nav-link hover:text-ink transition-colors duration-300 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-ink hover:after:w-full after:transition-all after:duration-300 cursor-pointer">
+                    Reels
+                </button>
+                <button type="button" id="nav-start" onclick="navigateTo('start')" data-i18n="navStart" class="nav-link hover:text-ink transition-colors duration-300 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-ink hover:after:w-full after:transition-all after:duration-300 cursor-pointer">
+                    Start
+                </button>
+            </nav>
+
+            <!-- Right: Dark/Light Toggle, Language Toggle & CTA -->
+            <div class="vex-header-tools flex items-center gap-2.5 sm:gap-3.5">
+                <!-- Dark / Light Mode Toggle -->
+                <button id="vxp-sound-toggle" type="button" aria-label="Turn sound on" aria-pressed="false" title="Sound off">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18 6a8.5 8.5 0 0 1 0 12"/></svg>
+                </button>
+                <button id="themeToggle" type="button" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-gridline bg-paperDark/60 hover:bg-paperDark text-ink transition-all duration-300 flex items-center justify-center cursor-pointer" aria-label="Toggle Dark Mode" title="Toggle Dark / Light Mode">
+                    <!-- Sun Icon (shown in Dark Mode) -->
+                    <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+                    </svg>
+                    <!-- Moon Icon (shown in Light Mode) -->
+                    <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                    </svg>
+                </button>
+
+                <!-- EN / AR Switcher -->
+                <button id="langToggle" type="button" class="px-3 py-1.5 rounded-full border border-gridline bg-paperDark/60 hover:bg-paperDark text-[11px] font-mono font-bold tracking-wider text-ink transition-all duration-300 flex items-center gap-1.5 cursor-pointer" aria-label="Toggle Language">
+                    <span id="langLabel">AR</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-ink inline-block"></span>
+                </button>
+
+                <!-- Book a Call Pill -->
+                <button type="button" onclick="openModal('campaignModal')" data-i18n="navBook" class="hidden sm:inline-flex px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-ink text-paper text-xs sm:text-[13px] font-medium tracking-tight hover:opacity-85 transition-all duration-300 active:scale-95 shadow-sm cursor-pointer">
+                    Book a Call
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================
+         VIEW 1: HOME (Warm Welcoming Hero + Kinetic Ticker + Client Marquee)
+         =================================================== -->
+    <div id="view-home" class="page-view flex flex-col justify-between relative z-20">
+        <!-- 2. HERO / WELCOME SECTION -->
+        <main class="flex-1 flex flex-col justify-center w-full max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-20">
+            
+            <!-- Welcoming Badge & Subtle Greeting -->
+            <div class="badge-row kinetic-reveal flex flex-wrap items-center gap-3 sm:gap-4 mb-6 sm:mb-8">
+                <span data-i18n="heroBadge" class="inline-flex items-center px-3 py-1 rounded-sm border border-gridline bg-paperDark/70 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-ink">
+                    [ WELCOME TO VEX ]
+                </span>
+                <span data-i18n="heroWelcomeLine" class="font-mono text-[10px] sm:text-[11px] tracking-widest text-muted uppercase flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    GLAD YOU'RE HERE — MEDICAL VIDEO PRODUCTION
+                </span>
+            </div>
+
+            <!-- Main Welcoming Kinetic Headline -->
+            <div class="max-w-5xl">
+                <h1 class="hero-headline kinetic-reveal kinetic-delay-1 text-4xl sm:text-6xl lg:text-[78px] font-bold tracking-[-0.035em] leading-[1.06] text-ink mb-6 sm:mb-8 select-none">
+                    <span data-i18n="headlinePart1">Welcome to</span>
+                    <span data-i18n="headlineMuted" class="text-muted font-medium">VEX —</span>
+                    <span data-i18n="headlinePart2">crafting a</span>
+                    <span id="focalBlurWord" data-i18n="headlineBlur" class="blur-focal-word">visual presence</span>
+                    <span data-i18n="headlinePart3">worthy of your medical stature.</span>
+                </h1>
+
+                <p data-i18n="heroSubtitle" class="kinetic-reveal kinetic-delay-2 text-sm sm:text-base lg:text-lg text-muted max-w-2xl leading-relaxed mb-5 sm:mb-6">
+                    A dedicated space for clinics and medical centers seeking calm, cinematic video that reflects their true value and builds lasting patient trust.
+                </p>
+
+                <!-- We come to your clinic — bold statement line -->
+                <p data-i18n="heroClinicLine" class="hero-clinic-line kinetic-reveal kinetic-delay-2 text-ink max-w-2xl mb-6 sm:mb-7">
+                    We shoot at your clinic — no travel, no lost day.
+                </p>
+
+                <!-- Subtle Social Proof / Clients Line -->
+                <p data-i18n="heroTrustLine" class="kinetic-reveal kinetic-delay-2 font-mono text-[10px] sm:text-xs text-ink/80 tracking-wide mb-8 sm:mb-10 flex flex-wrap items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-ink inline-block"></span>
+                    <span data-i18n="heroTrustLine">Medical video production — reels, interviews, and campaigns.</span>
+                </p>
+
+                <!-- Action Buttons -->
+                <div class="kinetic-reveal kinetic-delay-3 flex flex-wrap items-center gap-3 sm:gap-4 mb-6">
+                    <button type="button" onclick="openModal('campaignModal')" data-i18n="ctaPrimary" class="px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-ink text-paper text-xs sm:text-sm font-medium tracking-tight hover:opacity-85 transition-all duration-300 active:scale-95 flex items-center gap-2 group shadow-sm cursor-pointer">
+                        <span>Start a Campaign</span>
+                        <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                        </svg>
+                    </button>
+
+                    <button type="button" onclick="navigateTo('reels')" data-i18n="ctaSecondary" class="inline-flex items-center px-2 py-3 text-xs sm:text-sm font-medium tracking-tight text-muted hover:text-ink underline decoration-gridline underline-offset-[6px] transition-colors duration-300 cursor-pointer">
+                        <span>Watch the reels</span>
+                    </button>
+                </div>
+
+                <p data-i18n="hoverHint" class="hover-hint font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-muted/80 animate-float-slow inline-block">
+                    Hover headline to sharpen focus ↗
+                </p>
+            </div>
+        </main>
+
+        <!-- Kinetic Running Text Strip (Global Typography Motion) -->
+        <div class="w-full border-t border-gridline overflow-hidden py-3 bg-paperDark/40 backdrop-blur-sm select-none">
+            <div class="kinetic-track font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-muted flex items-center gap-10">
+                <span data-i18n="tkWelcome">WELCOME TO VEX</span><span>•</span>
+                <span data-i18n="tkMedical">MEDICAL VIDEO PRODUCTION</span><span>•</span>
+                <span data-i18n="tkClinical">CLINICAL STORYTELLING</span><span>•</span>
+                <span data-i18n="tkReels">REELS &amp; CAMPAIGNS</span><span>•</span>
+                <span data-i18n="tkCinematic">CINEMATIC HEALTHCARE</span><span>•</span>
+                <span data-i18n="tkWelcome">WELCOME TO VEX</span><span>•</span>
+                <span data-i18n="tkMedical">MEDICAL VIDEO PRODUCTION</span><span>•</span>
+                <span data-i18n="tkClinical">CLINICAL STORYTELLING</span><span>•</span>
+                <span data-i18n="tkReels">REELS &amp; CAMPAIGNS</span><span>•</span>
+                <span data-i18n="tkCinematic">CINEMATIC HEALTHCARE</span><span>•</span>
+            </div>
+        </div>
+
+        <!-- 3. BOTTOM CLIENT MARQUEE STRIP -->
+        <section class="relative z-30 w-full border-t border-gridline theme-header backdrop-blur-md">
+            <div class="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-12 py-3.5 flex items-center gap-5 sm:gap-8 overflow-hidden">
+                <span data-i18n="clientLabel" class="hidden md:inline-block font-mono text-[10px] uppercase tracking-[0.14em] text-muted whitespace-nowrap shrink-0">
+                    Built for clinics &amp; medical centers
+                </span>
+                <div class="flex-1 overflow-hidden">
+                    <div class="kinetic-track font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-ink/70 flex items-center gap-8">
+                        <span class="whitespace-nowrap" data-i18n="tkMedical">MEDICAL VIDEO PRODUCTION</span><span class="text-muted">•</span>
+                        <span class="whitespace-nowrap" data-i18n="tkReels">REELS &amp; CAMPAIGNS</span><span class="text-muted">•</span>
+                        <span class="whitespace-nowrap" data-i18n="tkOneDay">ONE SHOOT DAY</span><span class="text-muted">•</span>
+                        <span class="whitespace-nowrap" data-i18n="tkMedical">MEDICAL VIDEO PRODUCTION</span><span class="text-muted">•</span>
+                        <span class="whitespace-nowrap" data-i18n="tkReels">REELS &amp; CAMPAIGNS</span><span class="text-muted">•</span>
+                        <span class="whitespace-nowrap" data-i18n="tkOneDay">ONE SHOOT DAY</span><span class="text-muted">•</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===================================================
+         VIEW 2: ABOUT (Who We Are / Our Goal / What We Do)
+         =================================================== -->
+    <div id="view-about" class="page-view relative z-20">
+        <main class="w-full max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-24">
+            
+            <!-- Page Header / Intro -->
+            <div class="mb-14 sm:mb-20 border-b border-gridline pb-10 sm:pb-14">
+                <div class="flex flex-wrap items-center gap-4 mb-6">
+                    <span data-i18n="aboutBadge" class="inline-flex items-center px-3 py-1 rounded-sm border border-gridline bg-paperDark/70 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-ink">
+                        [ COMPANY PROFILE — VEX ]
+                    </span>
+                    <span class="font-mono text-[10px] tracking-widest text-muted uppercase" data-i18n="aboutStatus">
+                        MEDICAL SECTOR SPECIALISTS
+                    </span>
+                </div>
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.035em] leading-[1.06] text-ink max-w-4xl">
+                    <span data-i18n="aboutHeroTitle1">Precision storytelling for</span>
+                    <span data-i18n="aboutHeroTitle2" class="text-muted font-medium">modern healthcare.</span>
+                </h1>
+                <p data-i18n="aboutNameMeaning" class="mt-6 sm:mt-7 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-muted">
+                    VEX — Visual Excellence.
+                </p>
+            </div>
+
+            <!-- Section 01: Who We Are & Section 02: Our Goal (Editorial 2-Column Split) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 mb-16 sm:mb-24 border-b border-gridline pb-16 sm:pb-24">
+                
+                <!-- 01 / Who We Are -->
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="font-mono text-xs tracking-widest text-muted uppercase flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-ink inline-block"></span>
+                        <span data-i18n="sec01Tag">[ WHO WE ARE ]</span>
+                    </div>
+                    <h2 data-i18n="sec01Title" class="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
+                        A dedicated medical video production house.
+                    </h2>
+                    <p data-i18n="sec01Body" class="text-sm sm:text-base text-muted leading-relaxed max-w-xl">
+                        VEX is a medical video production company built exclusively for clinics, medical centers, and hospitals. We combine cinematic storytelling with clinical precision — so every frame reflects credibility, empathy, and modern standards.
+                    </p>
+                </div>
+
+                <!-- 02 / Our Goal -->
+                <div class="lg:col-span-6 space-y-4 lg:border-l rtl:lg:border-l-0 rtl:lg:border-r border-gridline lg:pl-12 rtl:lg:pl-0 rtl:lg:pr-12">
+                    <div class="font-mono text-xs tracking-widest text-muted uppercase flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-ink inline-block"></span>
+                        <span data-i18n="sec02Tag">[ OUR GOAL ]</span>
+                    </div>
+                    <h2 data-i18n="sec02Title" class="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
+                        Turning clinical complexity into patient trust.
+                    </h2>
+                    <p data-i18n="sec02Body" class="text-sm sm:text-base text-muted leading-relaxed max-w-xl">
+                        Our mission is to translate complex medical expertise into clear, trustworthy, and engaging video. By bridging the gap between medical authority and modern audience attention, we elevate healthcare brands and build lasting patient confidence.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Section 03: What We Do (4-Column Numbered Editorial Grid) -->
+            <div class="mb-16 sm:mb-24">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12">
+                    <div>
+                        <span data-i18n="sec03Tag" class="font-mono text-xs tracking-widest text-muted uppercase block mb-2">
+                            [ WHAT WE DO ]
+                        </span>
+                        <h2 data-i18n="sec03Title" class="text-3xl sm:text-4xl font-bold tracking-tight text-ink">
+                            Medical video, end to end.
+                        </h2>
+                    </div>
+                    <span class="font-mono text-[11px] uppercase tracking-widest text-muted" data-i18n="srvCaps">
+                        END-TO-END CAPABILITIES
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-gridline">
+                    
+                    <!-- Service 01 -->
+                    <article class="p-6 sm:p-8 border-r border-b border-gridline bg-paper/40 hover:bg-paperDark/70 transition-colors duration-300 flex flex-col justify-between min-h-[260px]">
+                        <div>
+                            
+                            <h3 data-i18n="srv1Title" class="text-lg sm:text-xl font-bold tracking-tight text-ink mb-3">
+                                Medical Scriptwriting &amp; Strategy
+                            </h3>
+                            <p data-i18n="srv1Desc" class="text-xs sm:text-sm text-muted leading-relaxed">
+                                Scientifically accurate, clear, and persuasive scripts tailored for patient education, brand documentaries, and high-retention social reels.
+                            </p>
+                        </div>
+                        <span class="mt-8 font-mono text-[10px] uppercase tracking-widest text-ink/60" data-i18n="srvCat1">PRE-PRODUCTION</span>
+                    </article>
+
+                    <!-- Service 02 -->
+                    <article class="p-6 sm:p-8 border-r border-b border-gridline bg-paper/40 hover:bg-paperDark/70 transition-colors duration-300 flex flex-col justify-between min-h-[260px]">
+                        <div>
+                            
+                            <h3 data-i18n="srv2Title" class="text-lg sm:text-xl font-bold tracking-tight text-ink mb-3">
+                                Commercial Production &amp; Cinematography
+                            </h3>
+                            <p data-i18n="srv2Desc" class="text-xs sm:text-sm text-muted leading-relaxed">
+                                On-location hospital filming, doctor interviews shot in your own clinic, and cinema-grade lighting engineered to showcase facilities with refined authority.
+                            </p>
+                        </div>
+                        <span class="mt-8 font-mono text-[10px] uppercase tracking-widest text-ink/60" data-i18n="srvCat2">PRODUCTION</span>
+                    </article>
+
+                    <!-- Service 03 -->
+                    <article class="p-6 sm:p-8 border-r border-b border-gridline bg-paper/40 hover:bg-paperDark/70 transition-colors duration-300 flex flex-col justify-between min-h-[260px]">
+                        <div>
+                            
+                            <h3 data-i18n="srv3Title" class="text-lg sm:text-xl font-bold tracking-tight text-ink mb-3">
+                                Post-Production, VFX &amp; Color Grading
+                            </h3>
+                            <p data-i18n="srv3Desc" class="text-xs sm:text-sm text-muted leading-relaxed">
+                                Sharp editorial pacing, clean motion graphics, subtle medical visualization, sound design, and filmic color grading for a premium finish.
+                            </p>
+                        </div>
+                        <span class="mt-8 font-mono text-[10px] uppercase tracking-widest text-ink/60" data-i18n="srvCat3">POST-PRODUCTION</span>
+                    </article>
+
+                    <!-- Service 04 -->
+                    <article class="p-6 sm:p-8 border-r border-b border-gridline bg-paper/40 hover:bg-paperDark/70 transition-colors duration-300 flex flex-col justify-between min-h-[260px]">
+                        <div>
+                            
+                            <h3 data-i18n="srv4Title" class="text-lg sm:text-xl font-bold tracking-tight text-ink mb-3">
+                                Video &amp; Campaign Management
+                            </h3>
+                            <p data-i18n="srv4Desc" class="text-xs sm:text-sm text-muted leading-relaxed">
+                                Performance-driven distribution and paid ad management across Meta, TikTok, and YouTube to turn medical views into real patient bookings.
+                            </p>
+                        </div>
+                        <span class="mt-8 font-mono text-[10px] uppercase tracking-widest text-ink/60" data-i18n="srvCat4">GROWTH &amp; ADS</span>
+                    </article>
+
+                </div>
+            </div>
+
+            <!-- Subtle Bottom CTA Strip -->
+            <div class="p-8 sm:p-12 border border-gridline bg-paperDark/50 rounded-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div>
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-muted block mb-2" data-i18n="aboutCtaBadge">[ READY TO COLLABORATE ]</span>
+                    <h3 data-i18n="aboutCtaTitle" class="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
+                        Ready to elevate your medical brand?
+                    </h3>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <button type="button" onclick="openModal('campaignModal')" data-i18n="aboutCtaBtn" class="px-7 py-3.5 rounded-full bg-ink text-paper text-xs sm:text-sm font-medium tracking-tight hover:opacity-85 transition-all duration-300 active:scale-95 cursor-pointer">
+                        Start a Project
+                    </button>
+                    <button type="button" onclick="navigateTo('home')" data-i18n="aboutBackBtn" class="px-6 py-3.5 rounded-full border border-gridline text-ink text-xs sm:text-sm font-medium hover:bg-ink hover:text-paper transition-all duration-300 cursor-pointer">
+                        Back to Home
+                    </button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ===================================================
+         VIEW 3: REELS SHOWCASE (Interactive Vertical Video Carousel with Soft Motion Blur)
+         =================================================== -->
+    <div id="view-reels" class="page-view flex flex-col justify-between relative z-20">
+        <main class="w-full max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-12 py-10 sm:py-14 flex-1 flex flex-col">
+            
+            <!-- Reels Header -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10 border-b border-gridline pb-6">
+                <div>
+                    <span data-i18n="reelsBadge" class="inline-flex items-center px-3 py-1 rounded-sm border border-gridline bg-paperDark/70 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-ink mb-3">
+                        [ 02 — REELS &amp; MOTION ARCHIVE ]
+                    </span>
+                    <h1 data-i18n="reelsTitle" class="text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-ink">
+                        Selected Medical Reels.
+                    </h1>
+                    <p data-i18n="reelsLegend" class="mt-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-muted">
+                        Each example: the specialty, the idea, and the length.
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 font-mono text-xs text-muted">
+                    <span id="reelCounter" dir="ltr" class="text-ink font-bold">01 / 04</span>
+                    <span>•</span>
+                    <span data-i18n="reelsHint">Swipe or use arrows ⇄</span>
+                </div>
+            </div>
+
+            <!-- Interactive 9:16 Reels Stage -->
+            <div class="flex-1 flex items-center justify-center gap-4 sm:gap-8 lg:gap-12 my-4">
+                
+                <!-- Previous Blurred Side Preview (Desktop) -->
+                <div id="prevReelPreview" onclick="changeReel(-1)" class="hidden md:flex reel-preview-side w-[190px] lg:w-[220px] aspect-[9/16] rounded-2xl border border-gridline overflow-hidden relative bg-paperDark items-end p-4 select-none">
+                    <div class="w-full">
+                        <span class="font-mono text-[9px] text-white/80 uppercase tracking-widest block" data-i18n="reelsPrev">PREV</span>
+                        <p id="prevReelTitle" class="text-xs font-bold text-white truncate"></p>
+                    </div>
+                </div>
+
+                <!-- Left Control Arrow -->
+                <button type="button" onclick="changeReel(-1)" aria-label="Previous Reel" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-gridline bg-paper/80 hover:bg-ink hover:text-paper text-ink transition-all duration-300 flex items-center justify-center shrink-0 active:scale-90 cursor-pointer shadow-sm">
+                    <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                    </svg>
+                </button>
+
+                <!-- Center Active 9:16 Reel Card -->
+                <div id="activeReelCard" onclick="playActiveReel()" role="button" tabindex="0" aria-label="Play reel" class="reel-stage-card relative w-[270px] sm:w-[310px] lg:w-[330px] aspect-[9/16] rounded-[24px] overflow-hidden border border-gridline shadow-2xl bg-neutral-900 text-white select-none cursor-pointer">
+                    <div id="activeReelBg" class="absolute inset-0 bg-gradient-to-br from-neutral-800 via-neutral-900 to-black transition-all duration-700"></div>
+                    <img id="activeReelPoster" alt="" class="reel-poster absolute inset-0 w-full h-full object-cover">
+                    <div class="reel-scrim absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/25 pointer-events-none"></div>
+
+                    <!-- Top Bar Inside Reel -->
+                    <div class="absolute top-4 left-4 right-4 z-10 flex items-center justify-between">
+                        <span id="activeReelDuration" class="px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/20 font-mono text-[10px] tracking-wider text-white">
+                            0:00
+                        </span>
+                        <button id="activeReelClose" type="button" onclick="stopActiveReel(event)" aria-label="Close reel" class="hidden w-8 h-8 rounded-full bg-black/45 hover:bg-black/70 backdrop-blur-md border border-white/20 items-center justify-center transition-all duration-300 cursor-pointer">
+                            <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Center Play Affordance: nothing loads from Vimeo until this is used -->
+                    <button id="activeReelPlayBtn" type="button" onclick="toggleReelPlay(event)" class="reel-play absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-14 h-14 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer" aria-label="Play reel">
+                        <svg class="play-icon w-5 h-5 text-white translate-x-0.5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                    </button>
+
+                    <!-- Caption bar: specialty, the idea, then the source title, over a scrim -->
+                    <div class="reel-caption absolute inset-x-0 bottom-0 z-10 px-4 pb-4 pt-14 bg-gradient-to-t from-black/90 via-black/45 to-transparent">
+                        <span id="activeReelSpecialty" class="inline-block px-2 py-[3px] rounded-sm border border-white/25 bg-black/30 font-mono text-[9px] leading-[1.55] uppercase tracking-[0.14em] text-white/85">
+                            SPECIALTY
+                        </span>
+                        <h3 id="activeReelTitle" class="reel-title mt-2 text-xs sm:text-[13px] font-semibold leading-snug text-white line-clamp-2">
+                            —
+                        </h3>
+                        <div class="w-full h-[2px] bg-white/25 rounded-full overflow-hidden mt-2">
+                            <div id="reelProgress" class="h-full bg-white w-1/4 transition-all duration-500"></div>
+                        </div>
+                    </div>
+
+                    <!-- Vimeo player mounts here on click -->
+                    <div id="activeReelFrameSlot"></div>
+                </div>
+
+                <!-- Right Control Arrow -->
+                <button type="button" onclick="changeReel(1)" aria-label="Next Reel" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-gridline bg-paper/80 hover:bg-ink hover:text-paper text-ink transition-all duration-300 flex items-center justify-center shrink-0 active:scale-90 cursor-pointer shadow-sm">
+                    <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </button>
+
+                <!-- Next Blurred Side Preview (Desktop) -->
+                <div id="nextReelPreview" onclick="changeReel(1)" class="hidden md:flex reel-preview-side w-[190px] lg:w-[220px] aspect-[9/16] rounded-2xl border border-gridline overflow-hidden relative bg-paperDark items-end p-4 select-none">
+                    <div class="w-full">
+                        <span class="font-mono text-[9px] text-white/80 uppercase tracking-widest block" data-i18n="reelsNext">NEXT</span>
+                        <p id="nextReelTitle" class="text-xs font-bold text-white truncate">Patient Stories</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Kinetic Bottom Marquee Strip on Reels Page -->
+            <div class="w-full border-t border-gridline overflow-hidden py-3 mt-8 select-none">
+                <div class="kinetic-track font-mono text-[11px] uppercase tracking-[0.22em] text-muted flex items-center gap-10">
+                    <span data-i18n="tkVertical">VERTICAL CINEMA 9:16</span><span>•</span>
+                    <span data-i18n="tkRetention">HIGH-RETENTION MEDICAL REELS</span><span>•</span>
+                    <span data-i18n="tkBlur">MOTION BLUR TRANSITIONS</span><span>•</span>
+                    <span data-i18n="tkGraded">COLOR GRADED BY VEX</span><span>•</span>
+                    <span data-i18n="tkVertical">VERTICAL CINEMA 9:16</span><span>•</span>
+                    <span data-i18n="tkRetention">HIGH-RETENTION MEDICAL REELS</span><span>•</span>
+                    <span data-i18n="tkBlur">MOTION BLUR TRANSITIONS</span><span>•</span>
+                    <span data-i18n="tkGraded">COLOR GRADED BY VEX</span><span>•</span>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ===================================================
+         VIEW 5: START / CLOSING CTA (Start With Reels)
+         =================================================== -->
+    <div id="view-start" class="page-view flex flex-col justify-between relative z-20">
+        <main class="w-full max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-24 flex-1 flex flex-col justify-center">
+            
+            <!-- Editorial Top Meta -->
+            <div class="badge-row kinetic-reveal flex flex-wrap items-center gap-3 sm:gap-4 mb-6 sm:mb-8">
+                <span data-i18n="startBadge" class="inline-flex items-center px-3 py-1 rounded-sm border border-gridline bg-paperDark/70 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-ink">
+                    [ 03 — START YOUR REELS ]
+                </span>
+                <span data-i18n="startStatus" class="font-mono text-[10px] sm:text-[11px] tracking-widest text-muted uppercase flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    NOW BOOKING NEW CLINICS &amp; CENTERS
+                </span>
+            </div>
+
+            <!-- Big Closing Editorial Headline -->
+            <div class="max-w-5xl mb-12 sm:mb-16">
+                <h1 class="hero-headline kinetic-reveal kinetic-delay-1 text-4xl sm:text-6xl lg:text-[74px] font-bold tracking-[-0.035em] leading-[1.06] text-ink mb-6 sm:mb-8 select-none">
+                    <span data-i18n="startTitle1">Let's build a</span>
+                    <span data-i18n="startTitleBlur" class="blur-focal-word">video presence</span>
+                    <span data-i18n="startTitle2">worthy of your clinic.</span>
+                </h1>
+                <p data-i18n="startSubtitle" class="kinetic-reveal kinetic-delay-2 text-sm sm:text-base lg:text-lg text-muted max-w-2xl leading-relaxed">
+                    Your medical expertise deserves a visual presence that reflects its true value. Let's start with cinematic reels and campaigns made for your hospital, center, or clinic.
+                </p>
+            </div>
+
+            <!-- 3 Simple Steps to Start -->
+            <div class="kinetic-reveal kinetic-delay-2 grid grid-cols-1 md:grid-cols-3 border-t border-l border-gridline mb-12 sm:mb-16">
+                <div class="p-6 sm:p-8 border-r border-b border-gridline bg-paper/40 hover:bg-paperDark/70 transition-colors duration-300">
+                    <span class="font-mono text-xs text-muted block mb-4" data-i18n="stepLabel1">STEP 01 /</span>
+                    <h3 data-i18n="step1Title" class="text-lg font-bold text-ink mb-2">Discovery &amp; Video Brief</h3>
+                    <p data-i18n="step1Desc" class="text-xs sm:text-sm text-muted leading-relaxed">We listen to your medical vision, specialty, and target patients to define a calm, authoritative brand voice.</p>
+                </div>
+                <div class="p-6 sm:p-8 border-r border-b border-gridline bg-paper/40 hover:bg-paperDark/70 transition-colors duration-300">
+                    <span class="font-mono text-xs text-muted block mb-4" data-i18n="stepLabel2">STEP 02 /</span>
+                    <h3 data-i18n="step2Title" class="text-lg font-bold text-ink mb-2">Creative Direction &amp; Production</h3>
+                    <p data-i18n="step2Desc" class="text-xs sm:text-sm text-muted leading-relaxed">Tailored scripts, cinema-grade on-location shoots, and refined post-production that elevates your clinic.</p>
+                </div>
+                <div class="p-6 sm:p-8 border-r border-b border-gridline bg-paper/40 hover:bg-paperDark/70 transition-colors duration-300">
+                    <span class="font-mono text-xs text-muted block mb-4" data-i18n="stepLabel3">STEP 03 /</span>
+                    <h3 data-i18n="step3Title" class="text-lg font-bold text-ink mb-2">Launch &amp; Patient Trust</h3>
+                    <p data-i18n="step3Desc" class="text-xs sm:text-sm text-muted leading-relaxed">We deliver campaigns and reels designed to earn lasting confidence and turn viewers into real bookings.</p>
+                </div>
+            </div>
+
+            <!-- Final Action Row -->
+            <div class="kinetic-reveal kinetic-delay-3 flex flex-wrap items-center gap-4">
+                <button type="button" onclick="openModal('campaignModal')" data-i18n="startCtaPrimary" class="px-8 py-4 rounded-full bg-ink text-paper text-xs sm:text-sm font-medium tracking-tight hover:opacity-85 transition-all duration-300 active:scale-95 flex items-center gap-2 shadow-sm cursor-pointer">
+                    <span>Start a campaign</span>
+                    <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                </button>
+                <button type="button" onclick="navigateTo('home')" data-i18n="startCtaSecondary" class="inline-flex items-center px-2 py-4 text-xs sm:text-sm font-medium text-muted hover:text-ink underline decoration-gridline underline-offset-[6px] transition-colors duration-300 cursor-pointer">
+                    Back to home
+                </button>
+            </div>
+        </main>
+
+        <!-- Kinetic Bottom Strip -->
+        <div class="w-full border-t border-gridline overflow-hidden py-3 bg-paperDark/40 backdrop-blur-sm select-none">
+            <div class="kinetic-track font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-muted flex items-center gap-10">
+                <span data-i18n="tkMedical">MEDICAL VIDEO PRODUCTION</span><span>•</span>
+                <span data-i18n="tkElevate">ELEVATE YOUR CLINIC</span><span>•</span>
+                <span data-i18n="tkStartVex">START WITH VEX</span><span>•</span>
+                <span data-i18n="tkWorthy">WORK WORTHY OF YOUR NAME</span><span>•</span>
+                <span data-i18n="tkMedical">MEDICAL VIDEO PRODUCTION</span><span>•</span>
+                <span data-i18n="tkElevate">ELEVATE YOUR CLINIC</span><span>•</span>
+                <span data-i18n="tkStartVex">START WITH VEX</span><span>•</span>
+                <span data-i18n="tkWorthy">WORK WORTHY OF YOUR NAME</span><span>•</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER: quiet explanation of the name + social links -->
+    <footer class="relative z-20 w-full border-t border-gridline">
+        <div class="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-12 py-8 sm:py-12 flex flex-col sm:flex-row sm:items-center sm:justify-between items-center gap-6 sm:gap-8">
+            <div class="flex flex-col items-center sm:items-start gap-3">
+            <div class="flex items-center gap-3 text-ink">
+                <svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 120 100" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M22 14C24.5 14 26.8 25 35 44C42.2 60.5 49.5 68 57 68C66.5 68 79 56 89 45C90.5 43.3 89.8 41.2 87.5 42.2C77.5 46.8 66.5 55.5 56.5 56.2C47.5 56.8 39 45 31.5 29C27.2 19.5 24 14 22 14Z"/>
+                    <path d="M62 56.5L88.5 18C90.5 15 93.8 14.5 96.2 16.5C98.8 18.8 99.5 24.5 98.2 31C97.2 35.8 95.5 40 94.2 42.5C93.5 43.8 92.2 43.2 92.6 41.6C94.2 35 95.5 27.5 94 23.2C93 20.5 91.2 20.2 89.2 23.2L66.5 57.2L62 56.5Z"/>
+                </svg>
+                <span class="text-base sm:text-lg font-bold tracking-[0.28em] leading-none">VEX</span>
+            </div>
+            <span data-i18n="footerNameMeaning" class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-muted">VISUAL EXCELLENCE</span>
+            </div>
+
+            <!-- Contact: site, email, WhatsApp -->
+            <div class="flex flex-col items-center sm:items-end gap-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-muted">
+                <a href="https://vexvisuals.com" class="hover:text-ink transition-colors">vexvisuals.com</a>
+                <a href="mailto:vexvisuals.ag@gmail.com" class="hover:text-ink transition-colors normal-case tracking-normal" dir="ltr">vexvisuals.ag@gmail.com</a>
+            </div>
+
+            <!-- Social links: Instagram / Facebook / WhatsApp -->
+            <div class="flex items-center gap-5">
+                <a href="https://www.instagram.com/vexvisuals.ag/" target="_blank" rel="noopener" aria-label="Instagram" class="footer-social">
+                    <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                    </svg>
+                </a>
+                <a href="https://www.facebook.com/vexvisuals.ag" target="_blank" rel="noopener" aria-label="Facebook" class="footer-social">
+                    <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                    </svg>
+                </a>
+                <a href="https://wa.me/201507006930" target="_blank" rel="noopener" aria-label="WhatsApp" class="footer-social">
+                    <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20.5 3.5A11 11 0 0 0 3.6 17.3L2 22l4.8-1.6A11 11 0 1 0 20.5 3.5z"/>
+                        <path d="M8.4 8.1c.2-.4.4-.5.7-.5h.5c.2 0 .4.1.5.5l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.2-.2.3 0 .6.5.9 1.5 1.9 2.6 2.4.3.1.4.1.6-.1l.7-.8c.2-.2.3-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .5-.2 1.4-.7 1.8-.5.5-1.3.7-2.1.5-1.6-.4-3.2-1.4-4.5-2.7-1.2-1.2-2.2-2.7-2.5-4-.2-.9 0-1.6.4-2.1z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL: Start a Campaign / Book a Call -->
+    <div id="campaignModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 modal-backdrop">
+        <div class="bg-paper border border-gridline w-full max-w-lg rounded-2xl p-6 sm:p-8 shadow-2xl relative">
+            <button type="button" onclick="closeModal('campaignModal')" class="absolute top-5 right-5 rtl:right-auto rtl:left-5 w-8 h-8 rounded-full border border-gridline flex items-center justify-center text-muted hover:text-ink hover:bg-paperDark transition-colors cursor-pointer">
+                ✕
+            </button>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-muted" data-i18n="modalBadge">[ BOOKING / BRIEF ]</span>
+            <h2 data-i18n="modalTitle" class="text-2xl font-bold tracking-tight text-ink mt-2 mb-1">Start a Medical Campaign</h2>
+            <p data-i18n="modalSub" class="text-sm text-muted mb-6">Tell us about your hospital, clinic, or medical brand.</p>
+
+            <form id="campaignForm" class="space-y-4">
+                <div>
+                    <label for="campaignName" data-i18n="labelName" class="block text-xs font-medium text-ink mb-1.5">Full Name / Clinic Name</label>
+                    <input id="campaignName" name="name" type="text" required placeholder="e.g., Dr. Ahmed / Nile Care Clinics" class="theme-input w-full px-4 py-2.5 rounded-lg border outline-none text-sm transition-colors">
+                </div>
+                <div>
+                    <label for="campaignContact" data-i18n="labelEmail" class="block text-xs font-medium text-ink mb-1.5">Email or Phone Number</label>
+                    <input id="campaignContact" name="contact" type="text" required placeholder="name@clinic.com / +20 100 000 0000" class="theme-input w-full px-4 py-2.5 rounded-lg border outline-none text-sm transition-colors">
+                </div>
+                <div>
+                    <label for="campaignNeed" data-i18n="labelService" class="block text-xs font-medium text-ink mb-1.5">Primary Need</label>
+                    <select id="campaignNeed" name="need" class="theme-input w-full px-4 py-2.5 rounded-lg border outline-none text-sm transition-colors">
+                        <option>Full-Service Medical Video Production</option>
+                        <option>Clinical Scriptwriting &amp; Reels Strategy</option>
+                        <option>Paid Ad Campaigns (Meta / TikTok / YouTube)</option>
+                        <option>Hospital Brand Documentary</option>
+                    </select>
+                </div>
+                <button type="submit" data-i18n="submitBtn" class="w-full py-3 rounded-full bg-ink text-paper text-sm font-medium hover:opacity-85 transition-opacity active:scale-[0.98] cursor-pointer">
+                    Request a call
+                </button>
+            </form>
+            <div id="formSuccess" class="hidden mt-4 p-4 rounded-lg bg-ink text-paper text-sm text-center">
+                <p data-i18n="formSentTitle" class="font-bold">Opening WhatsApp…</p>
+                <p data-i18n="formSentBody" class="text-xs text-paper/80 mt-2 leading-relaxed">Your details are in the message. If WhatsApp did not open, use the button below.</p>
+                <a id="formWaLink" href="https://wa.me/201507006930" target="_blank" rel="noopener noreferrer" data-i18n="formOpenWa" class="mt-3 inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-paper text-ink text-xs font-medium hover:opacity-85 transition-opacity">Open WhatsApp</a>
+            </div>
+
+            <!-- Direct WhatsApp Contact Numbers for VEX -->
+            <div class="mt-6 pt-5 border-t border-gridline">
+                <span data-i18n="waDirectLabel" class="block font-mono text-[10px] uppercase tracking-[0.14em] text-muted text-center mb-3">
+                    Or contact us directly on WhatsApp
+                </span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <a href="https://wa.me/201507006930?text=Hello%20VEX%2C%20I%27d%20like%20to%20discuss%20a%20medical%20video%20project."
+                       target="_blank" rel="noopener noreferrer"
+                       class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-full border border-gridline bg-paperDark/60 hover:bg-ink hover:text-paper text-ink text-xs font-mono font-bold tracking-wider transition-all duration-300">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
+                        <span dir="ltr">01507006930</span>
+                    </a>
+                    <a href="https://wa.me/201507006944?text=Hello%20VEX%2C%20I%27d%20like%20to%20discuss%20a%20medical%20video%20project."
+                       target="_blank" rel="noopener noreferrer"
+                       class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-full border border-gridline bg-paperDark/60 hover:bg-ink hover:text-paper text-ink text-xs font-mono font-bold tracking-wider transition-all duration-300">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
+                        <span dir="ltr">01507006944</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- JAVASCRIPT: Interactive Halftone Canvas, Theme Toggle, SPA Navigation, Language Switcher (EN/AR), Modals -->
+    <script>
+        /* -------------------------------------------------------
+         * 2. One-page scroll navigation (Home / About / Reels / Start)
+         *    Every section is stacked in the document; "navigating"
+         *    means scrolling to it, never swapping views.
+         * ------------------------------------------------------- */
+        const PAGE_SECTIONS = ['home', 'about', 'reels', 'start'];
+
+        // Declared up here because the reels renderer runs before the i18n
+        // block further down and needs to know which language to print.
+        let currentLang = 'en';
+
+        function sectionElement(name) {
+            return document.getElementById('view-' + name);
+        }
+
+        function headerOffset() {
+            return window.innerWidth <= 640 ? 76 : 92;
+        }
+
+        function setActiveNav(name) {
+            PAGE_SECTIONS.forEach((key) => {
+                const link = document.getElementById('nav-' + key);
+                if (!link || !link.classList.contains('nav-link')) return;
+                link.classList.toggle('active', key === name);
+            });
+        }
+
+        function navigateTo(viewName, options) {
+            const name = PAGE_SECTIONS.indexOf(viewName) === -1 ? 'home' : viewName;
+            const target = sectionElement(name);
+
+            setActiveNav(name);
+            // The address bar stays clean: navigation never writes a fragment.
+            // A fragment that arrived with a shared link (#about, #reels) is
+            // cleared silently here - replaceState adds no history entry and fires
+            // no hashchange, so the section is still reached and the back button
+            // behaves as before. Hash reading stays live (viewFromHash on load and
+            // the hashchange listener below), so those links still open their section.
+            if (window.location.hash) {
+                try {
+                    history.replaceState(null, '', window.location.pathname + window.location.search);
+                } catch (err) { /* file:// or older browsers: leave the fragment alone */ }
+            }
+
+            if (!target) return;
+
+            const instant = !!(options && options.instant);
+            if (instant) {
+                const y = target.getBoundingClientRect().top + window.scrollY - headerOffset();
+                window.scrollTo(0, Math.max(0, y));
+            } else {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        /* -------------------------------------------------------
+         * 2.2 Hash Routing — #about / #reels / #start
+         * ------------------------------------------------------- */
+        const HASH_VIEWS = PAGE_SECTIONS;
+        let hashSyncInProgress = false;
+
+        function viewFromHash() {
+            const raw = (window.location.hash || '').replace(/^#\/?/, '').toLowerCase();
+            return HASH_VIEWS.indexOf(raw) === -1 ? null : raw;
+        }
+
+        function syncHashToView(viewName) {
+            const target = viewName === 'home' ? '' : '#' + viewName;
+            if ((window.location.hash || '') === target) return;
+            hashSyncInProgress = true;
+            try {
+                history.replaceState(null, '', window.location.pathname + window.location.search + target);
+            } catch (err) {
+                window.location.hash = target;
+            }
+            setTimeout(() => {
+                hashSyncInProgress = false;
+            }, 0);
+        }
+
+        window.addEventListener('hashchange', () => {
+            if (hashSyncInProgress) return;
+            navigateTo(viewFromHash() || 'home');
+        });
+
+        /* -------------------------------------------------------
+         * 2.3 Scroll progress hairline + "where am I" nav state
+         * ------------------------------------------------------- */
+        (function initScrollChrome() {
+            const bar = document.getElementById('scrollProgress');
+
+            function updateProgress() {
+                if (!bar) return;
+                const doc = document.documentElement;
+                const max = doc.scrollHeight - window.innerHeight;
+                const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+                bar.style.transform = 'scaleX(' + ratio + ')';
+            }
+
+            window.addEventListener('scroll', updateProgress, { passive: true });
+            window.addEventListener('resize', updateProgress);
+            window.addEventListener('load', updateProgress);
+            updateProgress();
+
+            if (!('IntersectionObserver' in window)) return;
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    setActiveNav(entry.target.id.replace('view-', ''));
+                });
+            }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+
+            PAGE_SECTIONS.forEach((name) => {
+                const el = sectionElement(name);
+                if (el) observer.observe(el);
+            });
+        })();
+
+        /* -------------------------------------------------------
+         * 2.5 Interactive Reels Carousel with Soft Motion Blur
+         * ------------------------------------------------------- */
+        /* Player ids are stored obfuscated so they do not appear as plain text in the served page. */
+        function rid(v) {
+            try {
+                const raw = atob(v);
+                let out = '';
+                for (let i = 0; i < raw.length; i++) out += String.fromCharCode(raw.charCodeAt(i) ^ 0x5A);
+                return out;
+            } catch (e) { return ''; }
+        }
+
+        const reelsData = [
+            {
+                id: rid("a2hobGNpY2tjbg=="),
+                duration: "0:20",
+                specialty: { en: "Orthopedic surgery", ar: "جراحة عظام" },
+                title: { en: "Dr. Hassan Nour Hafez — who he is, and when to find him", ar: "د. حسن نور حافظ — تعرّف عليه، وعلى مواعيده" },
+                poster: "assets/reel-1.jpg",
+                bg: "linear-gradient(145deg, #272421 0%, #443f39 50%, #0f0e0d 100%)"
+            },
+            {
+                id: rid("a2hpb2ppam1sbQ=="),
+                duration: "0:30",
+                specialty: { en: "Cardiology", ar: "قلب" },
+                title: { en: "Dr. Ibrahim El-Sayed Yosry — cardiology, calm and precise", ar: "د. إبراهيم السيد يسري — قلب، بهدوء ودقة" },
+                poster: "assets/reel-2.jpg",
+                bg: "linear-gradient(145deg, #1a2228 0%, #2b3842 50%, #080b0d 100%)"
+            },
+            {
+                id: rid("a2hpb2pua25qaw=="),
+                duration: "0:11",
+                specialty: { en: "Dentistry", ar: "أسنان" },
+                title: { en: "Dr. Ahmed Fathy — the art of dentistry in silence", ar: "د. أحمد فتحي — فن الأسنان في الصمت" },
+                poster: "assets/reel-3.jpg",
+                bg: "linear-gradient(145deg, #242129 0%, #3b3545 50%, #0d0c0f 100%)"
+            },
+            {
+                id: rid("a2hvbWttaG1saQ=="),
+                duration: "0:40",
+                specialty: { en: "General surgery & endoscopy", ar: "جراحة عامة ومناظير" },
+                title: { en: "Dr. Kholoud Qari — ingrown nails, explained plainly", ar: "د. خلود قاري — الظفر الناشب بشرح بسيط" },
+                poster: "assets/reel-4.jpg",
+                bg: "linear-gradient(145deg, #1b1b1d 0%, #303034 50%, #09090a 100%)"
+            }
+        ];
+
+        let currentReelIndex = 0;
+        let isReelAnimating = false;
+
+        function reelText(value) {
+            if (value && typeof value === 'object') {
+                return value[currentLang] || value.en || '';
+            }
+            return value || '';
+        }
+
+        function updateReelDOM(index) {
+            stopActiveReel();
+            const total = reelsData.length;
+            const prevIdx = (index - 1 + total) % total;
+            const nextIdx = (index + 1) % total;
+            const active = reelsData[index];
+
+            document.getElementById('activeReelDuration').textContent = active.duration;
+            document.getElementById('activeReelTitle').textContent = reelText(active.title);
+            const specialtyEl = document.getElementById('activeReelSpecialty');
+            if (specialtyEl) specialtyEl.textContent = reelText(active.specialty);
+
+            document.getElementById('activeReelBg').style.background = active.bg;
+
+            const poster = document.getElementById('activeReelPoster');
+            if (poster) {
+                poster.src = active.poster;
+                poster.alt = reelText(active.title);
+            }
+
+            document.getElementById('reelCounter').textContent = `0${index + 1} / 0${total}`;
+            document.getElementById('reelProgress').style.width = `${((index + 1) / total) * 100}%`;
+
+            document.getElementById('prevReelTitle').textContent = reelText(reelsData[prevIdx].specialty);
+            document.getElementById('nextReelTitle').textContent = reelText(reelsData[nextIdx].specialty);
+            document.getElementById('prevReelPreview').style.background = reelsData[prevIdx].bg;
+            document.getElementById('nextReelPreview').style.background = reelsData[nextIdx].bg;
+            document.getElementById('prevReelPreview').style.backgroundImage = `url("${reelsData[prevIdx].poster}")`;
+            document.getElementById('nextReelPreview').style.backgroundImage = `url("${reelsData[nextIdx].poster}")`;
+            document.getElementById('prevReelPreview').style.backgroundSize = 'cover';
+            document.getElementById('nextReelPreview').style.backgroundSize = 'cover';
+        }
+
+        function changeReel(direction) {
+            if (isReelAnimating) return;
+            isReelAnimating = true;
+
+            const card = document.getElementById('activeReelCard');
+            const transitionClass = direction > 0 ? 'is-transitioning-next' : 'is-transitioning-prev';
+            card.classList.add(transitionClass);
+
+            setTimeout(() => {
+                currentReelIndex = (currentReelIndex + direction + reelsData.length) % reelsData.length;
+                stopActiveReel();
+                updateReelDOM(currentReelIndex);
+                card.classList.remove(transitionClass);
+                setTimeout(() => {
+                    isReelAnimating = false;
+                }, 400);
+            }, 260);
+        }
+
+        /* -------------------------------------------------------
+         * 4.2 Vimeo reel player: no outro, best rendition, no extra script
+         *   The player is driven over postMessage only (api=1), so the page
+         *   never loads player.js or any other external file. Once ready it is
+         *   told to use the best rendition the video actually has, and its
+         *   timeline is watched so the iframe is torn down the instant the clip
+         *   finishes: Vimeo's end card ("More from ...", Follow, thumbnails)
+         *   never appears. A duration-based guard is the fallback.
+         * ------------------------------------------------------- */
+        const VIMEO_ORIGIN = 'https://player.vimeo.com';
+        let reelEndGuard = null;
+        let reelClockStarted = false;
+
+        function reelPost(frame, method, value) {
+            if (!frame || !frame.contentWindow) return;
+            try {
+                frame.contentWindow.postMessage(JSON.stringify({
+                    method: method,
+                    value: value === undefined ? null : value,
+                    player_id: frame.dataset.playerId || '',
+                    context: 'player.js',
+                    version: '2.11.0'
+                }), VIMEO_ORIGIN);
+            } catch (err) { /* frame already gone */ }
+        }
+
+        function reelSeconds(text) {
+            const parts = String(text || '').split(':').map(Number);
+            if (!parts.length || parts.some(isNaN)) return 0;
+            return parts.reduce((acc, n) => acc * 60 + n, 0);
+        }
+
+        function guardReelEnd(reel) {
+            clearTimeout(reelEndGuard);
+            const total = reelSeconds(reel.duration);
+            if (!total) return;
+            // last resort only: a player that never reports must not sit there for ever
+            reelEndGuard = setTimeout(() => stopActiveReel(), (total + 20) * 1000);
+        }
+
+        // the real clock: armed from the first frame the player actually reports,
+        // so load and buffer time is not taken out of the end of the reel
+        function startReelClock(seconds) {
+            clearTimeout(reelEndGuard);
+            const total = reelSeconds(reelsData[currentReelIndex].duration);
+            if (!total) return;
+            reelEndGuard = setTimeout(() => stopActiveReel(), Math.max(1, total - seconds + 2) * 1000);
+        }
+
+        window.addEventListener('message', function (event) {
+            if (event.origin !== VIMEO_ORIGIN) return;
+            const card = document.getElementById('activeReelCard');
+            if (!card || !card.classList.contains('is-playing')) return;
+            let data = event.data;
+            if (typeof data === 'string') { try { data = JSON.parse(data); } catch (err) { return; } }
+            if (!data || !data.event) return;
+            if (data.event === 'ended' || data.event === 'finish') { stopActiveReel(); return; }
+            if (data.event === 'timeupdate' && data.data) {
+                const now = data.data.seconds, total = data.data.duration;
+                if (!reelClockStarted && typeof now === 'number' && now > 0.2) {
+                    reelClockStarted = true;
+                    startReelClock(now);
+                }
+                if (typeof now === 'number' && typeof total === 'number' && total > 0 && now >= total - 0.6) {
+                    stopActiveReel();
+                }
+            }
+        });
+
+        function playActiveReel() {
+            const card = document.getElementById('activeReelCard');
+            const slot = document.getElementById('activeReelFrameSlot');
+            const reel = reelsData[currentReelIndex];
+            if (!card || !slot || !reel || card.classList.contains('is-playing')) return;
+
+            const playerId = 'vexreel' + currentReelIndex;
+            const params = [
+                'api=1',
+                'player_id=' + playerId,
+                'autoplay=1',
+                'muted=1',
+                'title=0', 'byline=0', 'portrait=0', 'logo=0', 'badge=0',
+                'like=0', 'watchlater=0', 'share=0', 'embed=0', 'pip=0',
+                'dnt=1',
+                'quality=' + (reel.best || 'auto')
+            ].join('&');
+
+            const frame = document.createElement('iframe');
+            frame.src = 'https://player.vimeo.com/video/' + reel.id + '?' + params;
+            frame.dataset.playerId = playerId;
+            frame.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture');
+            frame.setAttribute('allowfullscreen', '');
+            frame.setAttribute('title', reel.title);
+            slot.innerHTML = '';
+            slot.appendChild(frame);
+
+            card.classList.add('is-playing');
+            reelClockStarted = false;
+            const closeBtn = document.getElementById('activeReelClose');
+            if (closeBtn) { closeBtn.classList.remove('hidden'); closeBtn.classList.add('flex'); }
+
+            guardReelEnd(reel);
+
+            const onReady = function (event) {
+                if (event.origin !== VIMEO_ORIGIN) return;
+                let data = event.data;
+                if (typeof data === 'string') { try { data = JSON.parse(data); } catch (err) { return; } }
+                if (!data || data.event !== 'ready') return;
+                window.removeEventListener('message', onReady);
+                reelPost(frame, 'addEventListener', 'timeupdate');
+                reelPost(frame, 'addEventListener', 'ended');
+                if (reel.best) reelPost(frame, 'setQuality', reel.best);
+            };
+            window.addEventListener('message', onReady);
+        }
+
+
+        function stopActiveReel(event) {
+            if (event && event.stopPropagation) event.stopPropagation();
+            clearTimeout(reelEndGuard);
+            const card = document.getElementById('activeReelCard');
+            const slot = document.getElementById('activeReelFrameSlot');
+            if (slot) slot.innerHTML = '';
+            if (card) card.classList.remove('is-playing');
+            const closeBtn = document.getElementById('activeReelClose');
+            if (closeBtn) { closeBtn.classList.add('hidden'); closeBtn.classList.remove('flex'); }
+        }
+
+        function toggleReelPlay(event) {
+            if (event && event.stopPropagation) event.stopPropagation();
+            const card = document.getElementById('activeReelCard');
+            if (card && card.classList.contains('is-playing')) stopActiveReel();
+            else playActiveReel();
+        }
+
+        const activeReelCardKeyboard = document.getElementById('activeReelCard');
+        if (activeReelCardKeyboard) {
+            activeReelCardKeyboard.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    const card = document.getElementById('activeReelCard');
+                    if (card.classList.contains('is-playing')) stopActiveReel();
+                    else playActiveReel();
+                }
+            });
+        }
+
+        // Keyboard arrow navigation when on Reels view
+        window.addEventListener('keydown', (e) => {
+            const reelsView = document.getElementById('view-reels');
+            if (!reelsView) return;
+            const rect = reelsView.getBoundingClientRect();
+            const onScreen = rect.top < window.innerHeight * 0.6 && rect.bottom > window.innerHeight * 0.4;
+            if (!onScreen) return;
+            if (e.key === 'ArrowRight') changeReel(1);
+            if (e.key === 'ArrowLeft') changeReel(-1);
+        });
+
+        // Touch Swipe support on the active Reel card
+        let touchStartX = 0;
+        const activeReelCardEl = document.getElementById('activeReelCard');
+        if (activeReelCardEl) {
+            activeReelCardEl.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+            activeReelCardEl.addEventListener('touchend', (e) => {
+                const diff = touchStartX - e.changedTouches[0].screenX;
+                if (Math.abs(diff) > 40) {
+                    changeReel(diff > 0 ? 1 : -1);
+                }
+            }, { passive: true });
+        }
+
+        // Initialize Reels content
+        updateReelDOM(0);
+
+        /* -------------------------------------------------------
+         * 2.8 Intro Preloader (Fast 1-second blur reveal)
+         * ------------------------------------------------------- */
+        /* -------------------------------------------------------
+         * 2.8 Intro welcome screen: film plays, lockup holds for a
+         * fixed 3 seconds, then clears to the page.
+         *
+         * The clock starts here, the moment this screen is in the
+         * DOM and painted, and not on `load`. So a slow connection
+         * cannot stretch it and a fast one cannot skip it: every
+         * visitor gets the same full 3 seconds.
+         * ------------------------------------------------------- */
+        (function () {
+            var preloader = document.getElementById('vexPreloader');
+            if (!preloader) return;
+            var film = document.getElementById('vexPreloadFilm');
+
+            /* the footage starts now, not on load */
+            function startFilm() {
+                if (!film) return;
+                film.muted = true;
+                var started = film.play();
+                if (started && typeof started.catch === 'function') started.catch(function () {});
+            }
+            startFilm();
+            if (film) {
+                film.addEventListener('canplay', startFilm);
+                window.addEventListener('load', startFilm);
+            }
+
+            var TOTAL = 3050;   /* whole screen, fade included */
+            var FADE = 700;     /* length of the .is-done fade  */
+            var done = false;
+            function clear() {
+                if (done) return;
+                done = true;
+                if (!preloader.isConnected) return;
+                preloader.classList.add('is-done');
+                if (film) setTimeout(function () { try { film.pause(); } catch (e) {} }, FADE - 50);
+                setTimeout(function () { try { preloader.remove(); } catch (e) {} }, FADE);
+            }
+            setTimeout(clear, TOTAL - FADE);
+            /* last-resort guard: if the main timer is ever throttled or
+               blocked by a long task, the screen still clears */
+            setTimeout(clear, TOTAL + 2000);
+        })();
+
+        /* -------------------------------------------------------
+         * 2.9 Custom Cursor (Desktop fine pointer devices)
+         * ------------------------------------------------------- */
+        (function initCustomCursor() {
+            const isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+            if (!isFinePointer) return;
+
+            const dot = document.getElementById('vexCursorDot');
+            const ring = document.getElementById('vexCursorRing');
+            if (!dot || !ring) return;
+
+            document.body.classList.add('has-custom-cursor');
+            dot.classList.remove('hidden');
+            ring.classList.remove('hidden');
+
+            let mouseX = window.innerWidth / 2;
+            let mouseY = window.innerHeight / 2;
+            let ringX = mouseX;
+            let ringY = mouseY;
+            let isVisible = false;
+
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                dot.style.left = `${mouseX}px`;
+                dot.style.top = `${mouseY}px`;
+                if (!isVisible) {
+                    dot.style.opacity = '1';
+                    ring.style.opacity = '0.6';
+                    isVisible = true;
+                }
+            }, { passive: true });
+
+            document.addEventListener('mouseleave', () => {
+                dot.style.opacity = '0';
+                ring.style.opacity = '0';
+                isVisible = false;
+            });
+
+            function animateRing() {
+                ringX += (mouseX - ringX) * 0.16;
+                ringY += (mouseY - ringY) * 0.16;
+                ring.style.left = `${ringX}px`;
+                ring.style.top = `${ringY}px`;
+                requestAnimationFrame(animateRing);
+            }
+            requestAnimationFrame(animateRing);
+
+            // Dynamic state changes on interactive elements & reels
+            document.addEventListener('mouseover', (e) => {
+                const target = e.target;
+                if (!target) return;
+
+                if (target.closest('#activeReelCard, #prevReelPreview, #nextReelPreview')) {
+                    ring.classList.remove('is-hovering');
+                    ring.classList.add('is-reel');
+                    ring.textContent = 'VIEW';
+                    dot.classList.add('is-hidden');
+                } else if (target.closest('button, a, input, select')) {
+                    ring.classList.remove('is-reel');
+                    ring.classList.add('is-hovering');
+                    ring.textContent = '';
+                    dot.classList.remove('is-hidden');
+                } else {
+                    ring.classList.remove('is-hovering', 'is-reel');
+                    ring.textContent = '';
+                    dot.classList.remove('is-hidden');
+                }
+            });
+        })();
+        /* -------------------------------------------------------
+         * 4. Bilingual Support: English (LTR) & Arabic (RTL)
+         * ------------------------------------------------------- */
+        const translations = {
+            en: {
+                navHome: "Home",
+                navAbout: "About",
+                navReels: "Reels",
+                navStart: "Start",
+                navBook: "Book a Call",
+                heroBadge: "[ WELCOME TO VEX ]",
+                heroWelcomeLine: "GLAD YOU'RE HERE — MEDICAL VIDEO PRODUCTION",
+                headlinePart1: "Welcome to",
+                headlineMuted: "VEX —",
+                headlinePart2: "crafting a",
+                headlineBlur: "visual presence",
+                headlinePart3: "worthy of your medical stature.",
+                heroSubtitle: "A dedicated space for clinics and medical centers seeking calm, cinematic video that reflects their true value and builds lasting patient trust.",
+                heroClinicLine: "We shoot at your clinic — no travel, no lost day.",
+                footerNameMeaning: "VISUAL EXCELLENCE",
+                aboutNameMeaning: "VEX — Visual Excellence.",
+                heroTrustLine: "Medical video production — reels, interviews, and campaigns.",
+                ctaPrimary: "Start a campaign",
+                ctaSecondary: "Watch the reels",
+                hoverHint: "Hover headline to sharpen focus ↗",
+                modalBadge: "[ BOOKING / BRIEF ]",
+                aboutCtaBadge: "[ READY TO COLLABORATE ]",
+                stepLabel3: "STEP 03 /",
+                stepLabel2: "STEP 02 /",
+                stepLabel1: "STEP 01 /",
+                reelsNext: "NEXT",
+                reelsPrev: "PREV",
+                srvCat4: "GROWTH & ADS",
+                srvCat3: "POST-PRODUCTION",
+                srvCat2: "PRODUCTION",
+                srvCat1: "PRE-PRODUCTION",
+                srvCaps: "END-TO-END CAPABILITIES",
+                aboutStatus: "MEDICAL SECTOR SPECIALISTS",
+                tkWorthy: "WORK WORTHY OF YOUR NAME",
+                tkStartVex: "START WITH VEX",
+                tkElevate: "ELEVATE YOUR CLINIC",
+                tkGraded: "COLOR GRADED BY VEX",
+                tkBlur: "MOTION BLUR TRANSITIONS",
+                tkRetention: "HIGH-RETENTION MEDICAL REELS",
+                tkVertical: "VERTICAL CINEMA 9:16",
+                tkOneDay: "ONE SHOOT DAY",
+                tkCinematic: "CINEMATIC HEALTHCARE",
+                tkReels: "REELS & CAMPAIGNS",
+                tkClinical: "CLINICAL STORYTELLING",
+                tkMedical: "MEDICAL VIDEO PRODUCTION",
+                tkWelcome: "WELCOME TO VEX",
+                clientLabel: "Built for clinics & medical centers",
+                // Reels Page
+                reelsBadge: "[ 02 — REELS & MOTION ARCHIVE ]",
+                reelsTitle: "Selected Medical Reels.",
+                reelsHint: "Swipe or use arrows ⇄",
+                reelsLegend: "Each example: the specialty, the idea, and the length.",
+                // About Page
+                aboutBadge: "[ COMPANY PROFILE — VEX ]",
+                aboutHeroTitle1: "Precision storytelling for",
+                aboutHeroTitle2: "modern healthcare.",
+                sec01Tag: "[ WHO WE ARE ]",
+                sec01Title: "A dedicated medical video production house.",
+                sec01Body: "VEX is a medical video production company built exclusively for clinics, medical centers, and hospitals. We combine cinematic storytelling with clinical precision — so every frame reflects credibility, empathy, and modern standards.",
+                sec02Tag: "[ OUR GOAL ]",
+                sec02Title: "Turning clinical complexity into patient trust.",
+                sec02Body: "Our mission is to translate complex medical expertise into clear, trustworthy, and engaging video. By bridging the gap between medical authority and modern audience attention, we elevate healthcare brands and build lasting patient confidence.",
+                sec03Tag: "[ WHAT WE DO ]",
+                sec03Title: "Medical video, end to end.",
+                srv1Title: "Medical Scriptwriting & Strategy",
+                srv1Desc: "Scientifically accurate, clear, and persuasive scripts tailored for patient education, brand documentaries, and high-retention social reels.",
+                srv2Title: "Commercial Production & Cinematography",
+                srv2Desc: "On-location hospital filming, doctor interviews shot in your own clinic, and cinema-grade lighting engineered to showcase facilities with refined authority.",
+                srv3Title: "Post-Production, VFX & Color Grading",
+                srv3Desc: "Sharp editorial pacing, clean motion graphics, subtle medical visualization, sound design, and filmic color grading for a premium finish.",
+                srv4Title: "Campaign Management (optional add-on)",
+                srv4Desc: "Performance-driven distribution and paid ad management across Meta, TikTok, and YouTube, to turn medical views into real patient bookings. A separate service on top of the videos — you can also run the ads yourself.",
+                aboutCtaTitle: "Ready to elevate your medical brand?",
+                aboutCtaBtn: "Start a Project",
+                aboutBackBtn: "Back to Home",
+                // Start Page
+                startBadge: "[ 03 — START YOUR REELS ]",
+                startStatus: "NOW BOOKING NEW CLINICS & CENTERS",
+                startTitle1: "Let's build a",
+                startTitleBlur: "video presence",
+                startTitle2: "worthy of your clinic.",
+                startSubtitle: "Your medical expertise deserves a visual presence that reflects its true value. Let's start with cinematic reels and campaigns made for your hospital, center, or clinic.",
+                step1Title: "Discovery & Video Brief",
+                step1Desc: "We listen to your medical vision, specialty, and target patients to define a calm, authoritative brand voice.",
+                step2Title: "Creative Direction & Production",
+                step2Desc: "Tailored scripts, cinema-grade on-location shoots, and refined post-production that elevates your clinic.",
+                step3Title: "Launch & Patient Trust",
+                step3Desc: "We deliver campaigns and reels designed to earn lasting confidence and turn viewers into real bookings.",
+                startCtaPrimary: "Start a campaign",
+                startCtaSecondary: "Back to home",
+                // Modal
+                modalTitle: "Start a Medical Campaign",
+                modalSub: "Tell us about your hospital, clinic, or medical brand.",
+                labelName: "Full Name / Clinic Name",
+                labelEmail: "Email or Phone Number",
+                labelService: "Primary Need",
+                submitBtn: "Request Strategy Call",
+                formWaIntro: "New request from the VEX site",
+                formSentTitle: "Opening WhatsApp…",
+                formSentBody: "Your details are in the message. If WhatsApp did not open, use the button below.",
+                formOpenWa: "Open WhatsApp",
+                waDirectLabel: "Or contact us directly on WhatsApp",
+                langBtn: "AR"
+            },
+            ar: {
+                navHome: "الرئيسية",
+                navAbout: "من نحن",
+                navReels: "الريلز",
+                navStart: "ابدأ الآن",
+                navBook: "احجز مكالمة",
+                heroBadge: "[ أهلاً بك في VEX ]",
+                heroWelcomeLine: "سعداء بزيارتك — إنتاج فيديو طبي",
+                headlinePart1: "أهلاً بك في",
+                headlineMuted: "VEX —",
+                headlinePart2: "بنعمل حضور",
+                headlineBlur: "بصري يليق",
+                headlinePart3: "بمكانتك الطبية.",
+                heroSubtitle: "مساحة مخصصة للعيادات والمراكز الطبية اللي بتدور على فيديو سينمائي هادي، يعكس قيمتها الحقيقية، ويبني ثقة مع المرضى بتفضل.",
+                heroClinicLine: "إحنا بنيجي نصور عندك في العيادة — من غير سفر ولا يوم بيضيع.",
+                footerNameMeaning: "التميز البصري",
+                aboutNameMeaning: "VEX — التميز البصري.",
+                heroTrustLine: "إنتاج فيديو طبي — ريلز، ومقابلات، وكامبينات.",
+                ctaPrimary: "ابدأ حملتك",
+                ctaSecondary: "شاهد الريلز",
+                hoverHint: "مرر الماوس على العنوان تشوفه أوضح ↗",
+                modalBadge: "[ حجز / بريف ]",
+                aboutCtaBadge: "[ جاهزين نبدأ ]",
+                stepLabel3: "الخطوة 03",
+                stepLabel2: "الخطوة 02",
+                stepLabel1: "الخطوة 01",
+                reelsNext: "التالي",
+                reelsPrev: "السابق",
+                srvCat4: "النمو والإعلانات",
+                srvCat3: "بعد التصوير",
+                srvCat2: "التصوير",
+                srvCat1: "قبل التصوير",
+                srvCaps: "قدرات من الأول للآخر",
+                aboutStatus: "متخصصون في المجال الطبي",
+                tkWorthy: "شغل يليق باسمك",
+                tkStartVex: "ابدأ مع VEX",
+                tkElevate: "ارفع مستوى عيادتك",
+                tkGraded: "تلوين من VEX",
+                tkBlur: "انتقالات ناعمة",
+                tkRetention: "ريلز بتتفرج للآخر",
+                tkVertical: "سينما رأسية 9:16",
+                tkOneDay: "يوم تصوير واحد",
+                tkCinematic: "رعاية صحية سينمائية",
+                tkReels: "ريلز وكامبينات",
+                tkClinical: "سرد طبي",
+                tkMedical: "إنتاج فيديو طبي",
+                tkWelcome: "أهلاً بك في VEX",
+                clientLabel: "معمول للعيادات والمراكز الطبية",
+                // Reels Page
+                reelsBadge: "[ 02 — أرشيف الريلز ]",
+                reelsTitle: "مختارات من الريلز الطبية.",
+                reelsHint: "اسحب أو استخدم الأسهم ⇄",
+                reelsLegend: "كل مثال بيوضح التخصص، والفكرة، ومدة الفيديو.",
+                // About Page
+                aboutBadge: "[ الملف التعريفي — VEX ]",
+                aboutHeroTitle1: "سرد بصري دقيق",
+                aboutHeroTitle2: "للرعاية الصحية الحديثة.",
+                sec01Tag: "[ من نحن ]",
+                sec01Title: "شركة إنتاج فيديو طبي متخصصة.",
+                sec01Body: "VEX شركة إنتاج فيديو طبي، وشغلها كله للعيادات والمراكز الطبية والمستشفيات. بنجمع السرد السينمائي مع الدقة الطبية، عشان كل لقطة تعكس مصداقية واحترافية تليق بالمكان.",
+                sec02Tag: "[ هدفنا ]",
+                sec02Title: "بنحوّل الخبرة الطبية لثقة عند المريض.",
+                sec02Body: "هدفنا إننا نحوّل الخبرة الطبية المعقدة لفيديو واضح ومقنع وسهل يتفرج عليه. بنقرّب المسافة بين مصداقية الدكتور والجمهور، عشان نبني ثقة بتفضل مع المرضى.",
+                sec03Tag: "[ إيه اللي بنعمله ]",
+                sec03Title: "إنتاج فيديو طبي من الأول للآخر.",
+                srv1Title: "كتابة السكربت والاستراتيجية الطبية",
+                srv1Desc: "سكربتات دقيقة علمياً، وواضحة ومقنعة، مكتوبة للتثقيف الصحي، والأفلام التعريفية، والريلز اللي بتتفرج للآخر.",
+                srv2Title: "التصوير والإنتاج السينمائي",
+                srv2Desc: "تصوير جوه المستشفى، ومقابلات مع الأطباء في عياداتهم، وإضاءة سينمائية بتبرز المكان بمستوى يليق بيه.",
+                srv3Title: "المونتاج وتصحيح الألوان",
+                srv3Desc: "مونتاج بإيقاع مظبوط، وموشن جرافيك نضيف، ولمسات بصرية طبية هادية، وهندسة صوت، وتصحيح ألوان سينمائي.",
+                srv4Title: "إدارة الكامبين (خدمة اختيارية)",
+                srv4Desc: "توزيع مدروس وإدارة إعلانات ممولة على Meta وTikTok وYouTube، لتحويل المشاهدات لحجوزات فعلية. خدمة منفصلة عن الفيديوهات، وتقدر كمان تشغّل الإعلانات بنفسك.",
+                aboutCtaTitle: "جاهز ترفع مستوى علامتك الطبية؟",
+                aboutCtaBtn: "ابدأ مشروعك",
+                aboutBackBtn: "رجوع للرئيسية",
+                // Start Page
+                startBadge: "[ 03 — ابدأ ريلز عيادتك ]",
+                startStatus: "بنستقبل عيادات ومراكز جديدة دلوقتي",
+                startTitle1: "خلينا نبني",
+                startTitleBlur: "حضور فيديو",
+                startTitle2: "يليق بيك وبعيادتك.",
+                startSubtitle: "خبرتك الطبية تستاهل حضور بصري يعكس قيمتها الحقيقية. نبدأ مع بعض بريلز وكامبينات معمولة لعيادتك أو مركزك الطبي.",
+                step1Title: "نفهم الرؤية ونكتب البريف",
+                step1Desc: "بنسمع رؤيتك وتخصصك والمرضى اللي بتكلمهم، ونحدد مع بعض نبرة هادية وواثقة تميّز علامتك.",
+                step2Title: "الإخراج والإنتاج",
+                step2Desc: "سكربتات مكتوبة ليك، وتصوير احترافي جوه عيادتك، ومونتاج وتلوين بيرفع مستوى الشكل.",
+                step3Title: "الإطلاق وبناء الثقة",
+                step3Desc: "بننزّل الحملات والريلز بشكل مدروس يحوّل المشاهدات لثقة وحجوزات حقيقية.",
+                startCtaPrimary: "ابدأ حملتك",
+                startCtaSecondary: "رجوع للرئيسية",
+                // Modal
+                modalTitle: "ابدأ حملتك الطبية",
+                modalSub: "قولّنا عن المستشفى أو المركز أو العيادة.",
+                labelName: "الاسم / اسم العيادة",
+                labelEmail: "إيميل أو رقم موبايل",
+                labelService: "محتاج إيه؟",
+                submitBtn: "اطلب مكالمة",
+                formWaIntro: "طلب جديد من موقع VEX",
+                formSentTitle: "بنفتح واتساب…",
+                formSentBody: "بياناتك جوه الرسالة. لو واتساب مفتحش، دوس الزرار اللي تحت.",
+                formOpenWa: "افتح واتساب",
+                waDirectLabel: "أو كلمنا على واتساب على طول",
+                langBtn: "EN"
+            }
+        };
+
+        /* -------------------------------------------------------
+         * 3. Modal Layer (Book a Call / Campaign Brief)
+         * ------------------------------------------------------- */
+        let modalReturnFocus = null;
+
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            modalReturnFocus = document.activeElement;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            const firstField = modal.querySelector('input, select, button');
+            if (firstField) {
+                setTimeout(() => firstField.focus(), 60);
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+            if (modalReturnFocus && typeof modalReturnFocus.focus === 'function') {
+                modalReturnFocus.focus();
+                modalReturnFocus = null;
+            }
+        }
+
+        // Close on backdrop click
+        document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+            backdrop.addEventListener('click', (e) => {
+                if (e.target === backdrop) closeModal(backdrop.id);
+            });
+        });
+
+        // Close on Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            document.querySelectorAll('.modal-backdrop').forEach((modal) => {
+                if (!modal.classList.contains('hidden')) closeModal(modal.id);
+            });
+        });
+
+        /* Brief form -> WhatsApp. There is no server behind this page, so the
+           details go straight into a WhatsApp message to VEX instead of being
+           posted into nothing. */
+        const CAMPAIGN_WHATSAPP = '201507006930';
+        const campaignForm = document.getElementById('campaignForm');
+        if (campaignForm) {
+            campaignForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const dict = translations[currentLang] || translations.en;
+                const nameEl = document.getElementById('campaignName');
+                const contactEl = document.getElementById('campaignContact');
+                const needEl = document.getElementById('campaignNeed');
+                const name = nameEl ? nameEl.value.trim() : '';
+                const contact = contactEl ? contactEl.value.trim() : '';
+                const need = needEl ? needEl.value : '';
+                if (!name || !contact) {
+                    if (nameEl && !name) nameEl.classList.add('is-invalid');
+                    if (contactEl && !contact) contactEl.classList.add('is-invalid');
+                    return;
+                }
+                const lines = [
+                    dict.formWaIntro || 'New request from the VEX site',
+                    (dict.labelName || 'Name') + ': ' + name,
+                    (dict.labelEmail || 'Contact') + ': ' + contact,
+                    (dict.labelService || 'Need') + ': ' + need
+                ];
+                const url = 'https://wa.me/' + CAMPAIGN_WHATSAPP + '?text=' + encodeURIComponent(lines.join('\n'));
+                const success = document.getElementById('formSuccess');
+                const link = document.getElementById('formWaLink');
+                if (link) link.href = url;
+                window.open(url, '_blank', 'noopener');
+                if (success) success.classList.remove('hidden');
+                campaignForm.classList.add('hidden');
+            });
+        }
+
+        /* -------------------------------------------------------
+         * 4. Theme Toggle (Light / Dark) — switches html.dark
+         * ------------------------------------------------------- */
+        const THEME_STORAGE_KEY = 'vex-theme';
+
+        function applyTheme(theme) {
+            const isDark = theme === 'dark';
+            document.documentElement.classList.toggle('dark', isDark);
+            const sun = document.getElementById('sunIcon');
+            const moon = document.getElementById('moonIcon');
+            if (sun) sun.classList.toggle('hidden', !isDark);
+            if (moon) moon.classList.toggle('hidden', isDark);
+            const toggle = document.getElementById('themeToggle');
+            if (toggle) toggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        }
+
+        const themeToggleBtn = document.getElementById('themeToggle');
+        if (themeToggleBtn) {
+            themeToggleBtn.addEventListener('click', () => {
+                const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+                applyTheme(next);
+                try {
+                    localStorage.setItem(THEME_STORAGE_KEY, next);
+                } catch (err) {}
+            });
+        }
+
+        (function initTheme() {
+            let saved = null;
+            try {
+                saved = localStorage.getItem(THEME_STORAGE_KEY);
+            } catch (err) {}
+            applyTheme(saved === 'dark' ? 'dark' : 'light');
+        })();
+
+        /* -------------------------------------------------------
+         * 5. Bilingual Switch Engine (EN ⇄ AR)
+         * ------------------------------------------------------- */
+        // Writes a translation into an element without destroying its icon or bullet children
+        function setTranslatedText(el, text) {
+            const directTextNodes = Array.prototype.filter.call(
+                el.childNodes,
+                (node) => node.nodeType === 3 && node.textContent.trim() !== ''
+            );
+
+            if (directTextNodes.length) {
+                directTextNodes[0].textContent = text;
+                directTextNodes.slice(1).forEach((node) => node.remove());
+                return;
+            }
+
+            const holders = Array.prototype.filter.call(
+                el.children,
+                (child) => child.tagName.toLowerCase() !== 'svg'
+            );
+
+            if (holders.length) {
+                setTranslatedText(holders[holders.length - 1], text);
+                return;
+            }
+
+            el.textContent = text;
+        }
+
+        function applyTranslations(lang) {
+            const dict = translations[lang] || translations.en;
+
+            document.querySelectorAll('[data-i18n]').forEach((el) => {
+                const key = el.getAttribute('data-i18n');
+                if (Object.prototype.hasOwnProperty.call(dict, key)) {
+                    setTranslatedText(el, dict[key]);
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-ph]').forEach((el) => {
+                const key = el.getAttribute('data-i18n-ph');
+                if (Object.prototype.hasOwnProperty.call(dict, key)) {
+                    el.setAttribute('placeholder', dict[key]);
+                }
+            });
+
+            const label = document.getElementById('langLabel');
+            if (label) label.textContent = dict.langBtn || 'AR';
+
+            document.documentElement.setAttribute('lang', lang);
+            document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+            currentLang = lang;
+
+            if (typeof updateReelDOM === 'function' && typeof reelsData !== 'undefined') {
+                updateReelDOM(currentReelIndex);
+            }
+        }
+
+        const langToggleBtn = document.getElementById('langToggle');
+        if (langToggleBtn) {
+            langToggleBtn.addEventListener('click', () => {
+                applyTranslations(currentLang === 'ar' ? 'en' : 'ar');
+            });
+        }
+
+        applyTranslations(currentLang);
+
+        /* -------------------------------------------------------
+         * 6. Interactive Halftone / Dithered Background Canvas
+         * ------------------------------------------------------- */
+        function initHalftoneCanvas() {
+            const canvas = document.getElementById('halftoneCanvas');
+            if (!canvas || typeof canvas.getContext !== 'function') return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const SPACING = 26;
+            const POINTER_RADIUS = 210;
+
+            let dots = [];
+            let width = 0;
+            let height = 0;
+            let dpr = 1;
+            let lastFrame = 0;
+            let frameHandle = null;
+
+            const pointer = { x: -9999, y: -9999, active: false };
+
+            function readInk() {
+                return document.documentElement.classList.contains('dark')
+                    ? '244, 244, 242'
+                    : '17, 17, 17';
+            }
+
+            function buildDots() {
+                dots = [];
+                const cols = Math.ceil(width / SPACING) + 1;
+                const rows = Math.ceil(height / SPACING) + 1;
+                for (let row = 0; row < rows; row++) {
+                    for (let col = 0; col < cols; col++) {
+                        dots.push({
+                            x: col * SPACING,
+                            y: row * SPACING,
+                            seed: ((col * 7 + row * 13) % 31) * 0.19
+                        });
+                    }
+                }
+            }
+
+            function resize() {
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = canvas.clientWidth || window.innerWidth;
+                height = canvas.clientHeight || window.innerHeight;
+                canvas.width = Math.max(1, Math.floor(width * dpr));
+                canvas.height = Math.max(1, Math.floor(height * dpr));
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                buildDots();
+                if (reduceMotion) draw(0);
+            }
+
+            function draw(time) {
+                ctx.clearRect(0, 0, width, height);
+                const ink = readInk();
+
+                for (let i = 0; i < dots.length; i++) {
+                    const dot = dots[i];
+                    const wave = Math.sin((dot.x + dot.y) * 0.006 + time * 0.00042 + dot.seed);
+
+                    let radius = 0.95 + wave * 0.45;
+                    let alpha = 0.085 + wave * 0.03;
+
+                    if (pointer.active) {
+                        const dx = dot.x - pointer.x;
+                        const dy = dot.y - pointer.y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        const influence = Math.max(0, 1 - distance / POINTER_RADIUS);
+                        radius += influence * 2.2;
+                        alpha += influence * 0.22;
+                    }
+
+                    if (radius <= 0.25) continue;
+
+                    ctx.beginPath();
+                    ctx.arc(dot.x, dot.y, radius, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(' + ink + ', ' + Math.max(0.02, Math.min(0.5, alpha)).toFixed(3) + ')';
+                    ctx.fill();
+                }
+            }
+
+            function loop(time) {
+                frameHandle = requestAnimationFrame(loop);
+                if (time - lastFrame < 33) return;
+                lastFrame = time;
+                if (document.hidden) return;
+                draw(time);
+            }
+
+            window.addEventListener('resize', resize, { passive: true });
+            window.addEventListener('pointermove', (e) => {
+                pointer.x = e.clientX;
+                pointer.y = e.clientY;
+                pointer.active = true;
+            }, { passive: true });
+            window.addEventListener('pointerleave', () => {
+                pointer.active = false;
+            });
+
+            resize();
+
+            if (!reduceMotion) {
+                frameHandle = requestAnimationFrame(loop);
+                document.addEventListener('visibilitychange', () => {
+                    if (document.hidden) {
+                        if (frameHandle) cancelAnimationFrame(frameHandle);
+                        frameHandle = null;
+                    } else if (!frameHandle) {
+                        frameHandle = requestAnimationFrame(loop);
+                    }
+                });
+            }
+        }
+
+        /* -------------------------------------------------------
+         * 7. Init
+         * ------------------------------------------------------- */
+        initHalftoneCanvas();
+
+        // Deep link support: a cold load of #about (or any other view) opens that view
+        (function initRouteFromHash() {
+            const initialView = viewFromHash();
+            if (initialView) navigateTo(initialView, { instant: true });
+        })();
+    </script>
+
+    <!-- Light deterrent: media only. Text selection, copy, scrolling and all controls stay untouched. -->
+    <script>
+        (function () {
+            var media = 'img, video, iframe, .reel-poster';
+            document.addEventListener('contextmenu', function (e) {
+                if (e.target && e.target.closest && e.target.closest(media)) e.preventDefault();
+            }, false);
+            document.addEventListener('dragstart', function (e) {
+                if (e.target && e.target.tagName === 'IMG') e.preventDefault();
+            }, false);
+            document.addEventListener('keydown', function (e) {
+                var k = (e.key || '').toLowerCase();
+                var devtools = (e.key === 'F12')
+                    || (e.ctrlKey && e.shiftKey && (k === 'i' || k === 'j' || k === 'c'))
+                    || (e.metaKey && e.altKey && (k === 'i' || k === 'j' || k === 'c'))
+                    || (e.ctrlKey && !e.shiftKey && k === 'u');
+                if (devtools) { e.preventDefault(); }
+            }, true);
+        })();
+    </script>
+
+<!-- Vinyl player demo widget (demo only) -->
+<div class="vxp-widget" id="vxp-widget" data-playing="false" role="group" aria-label="Music player">
+  <div class="vxp-top">
+    <div class="vxp-deck" aria-hidden="true">
+      <div class="vxp-record"></div>
+      <div class="vxp-arm"></div>
+    </div>
+    <div class="vxp-meta">
+      <span class="vxp-kicker">Now playing</span>
+      <span class="vxp-track" id="vxp-title">Through the Clouds</span>
+      <span class="vxp-artist">penguinmusic · Pixabay Music</span>
+    </div>
+    <button type="button" class="vxp-play" id="vxp-play" aria-label="Play">
+      <svg id="vxp-icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+      <svg id="vxp-icon-pause" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="7" y="5" width="3.6" height="14" rx="1"/><rect x="13.4" y="5" width="3.6" height="14" rx="1"/></svg>
+    </button>
+  </div>
+  <div class="vxp-progress">
+    <input class="vxp-range" id="vxp-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek">
+    <div class="vxp-times"><span id="vxp-cur">0:00</span><span id="vxp-dur">0:00</span></div>
+  </div>
+  <div class="vxp-row">
+    <button type="button" class="vxp-snd" id="vxp-mute" aria-label="Unmute">
+      <svg id="vxp-icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>
+      <svg id="vxp-icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="display:none"><path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18 6a8.5 8.5 0 0 1 0 12"/></svg>
+    </button>
+    <input class="vxp-range vxp-vol" id="vxp-vol" type="range" min="0" max="100" value="45" step="1" aria-label="Volume">
+    <span class="vxp-note">Demo</span>
+  </div>
+</div>
+<script>
+(function(){
+  var a = new Audio('assets/track.mp3');
+  a.loop = true; a.muted = true; a.volume = 0.45; a.preload = 'none';
+  var w = document.getElementById('vxp-widget');
+  var play = document.getElementById('vxp-play');
+  var ip = document.getElementById('vxp-icon-play'), ipa = document.getElementById('vxp-icon-pause');
+  var seek = document.getElementById('vxp-seek');
+  var cur = document.getElementById('vxp-cur'), dur = document.getElementById('vxp-dur');
+  var mute = document.getElementById('vxp-mute');
+  var im = document.getElementById('vxp-icon-muted'), is = document.getElementById('vxp-icon-sound');
+  var vol = document.getElementById('vxp-vol');
+  var headerBtn = document.getElementById('vxp-sound-toggle');
+  var seeking = false;
+
+  function fmt(t){ if(!isFinite(t)) return '0:00'; var m = Math.floor(t/60), s = Math.floor(t%60); return m + ':' + (s<10?'0':'') + s; }
+  function paintSound(){
+    var on = !a.muted && a.volume > 0;
+    im.style.display = on ? 'none' : 'block';
+    is.style.display = on ? 'block' : 'none';
+    mute.setAttribute('aria-label', on ? 'Mute' : 'Unmute');
+    if (headerBtn){
+      headerBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      headerBtn.setAttribute('aria-label', on ? 'Mute sound' : 'Turn sound on');
+      headerBtn.setAttribute('title', on ? 'Sound on' : 'Sound off');
+    }
+  }
+  function setSound(on){
+    a.muted = !on;
+    if (on && a.volume === 0){ a.volume = 0.45; vol.value = 45; }
+    paintSound();
+  }
+  function paintPlay(){
+    var playing = !a.paused;
+    w.setAttribute('data-playing', playing ? 'true' : 'false');
+    ip.style.display = playing ? 'none' : 'block';
+    ipa.style.display = playing ? 'block' : 'none';
+    play.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+  }
+  function toggle(){
+    if (a.paused){ a.play().catch(function(){}); } else { a.pause(); }
+  }
+  play.addEventListener('click', toggle);
+  if (headerBtn) headerBtn.addEventListener('click', function(){
+    var on = a.muted || a.volume === 0;
+    setSound(on);
+    if (on && a.paused){ a.play().catch(function(){}); }
+  });
+  mute.addEventListener('click', function(){ setSound(a.muted || a.volume === 0); });
+  a.addEventListener('play', paintPlay);
+  a.addEventListener('pause', paintPlay);
+  a.addEventListener('ended', paintPlay);
+  a.addEventListener('loadedmetadata', function(){ dur.textContent = fmt(a.duration); });
+  a.addEventListener('timeupdate', function(){
+    if (!seeking && a.duration){ seek.value = Math.round(a.currentTime / a.duration * 1000); }
+    cur.textContent = fmt(a.currentTime);
+  });
+  seek.addEventListener('input', function(){ seeking = true; if (a.duration){ cur.textContent = fmt(seek.value/1000*a.duration); } });
+  seek.addEventListener('change', function(){ if (a.duration){ a.currentTime = seek.value/1000*a.duration; } seeking = false; });
+  vol.addEventListener('input', function(){
+    a.volume = vol.value/100; a.muted = (vol.value === 0); paintSound();
+  });
+  paintSound(); paintPlay();
+})();
+</script>
+
+
+<script id="vxp-guard">
+/* Nothing on this page may depend on a script to become visible, and a Vimeo
+   player that never arrives must not leave an empty box behind. */
+(function () {
+  document.documentElement.setAttribute('data-vxp-lite', '1');
+  window.addEventListener('error', function (e) {
+    if (e && e.message) { try { console.warn('vxp: caught', e.message); } catch (x) {} }
+    return true;
+  }, true);
+  function guardFrame(frame) {
+    if (!frame || frame.dataset.vxpGuarded) return;
+    frame.dataset.vxpGuarded = '1';
+    var done = false;
+    frame.addEventListener('load', function () { done = true; });
+    setTimeout(function () {
+      if (done) return;
+      var src = frame.getAttribute('src') || '';
+      var box = frame.parentElement;
+      frame.style.display = 'none';
+      if (!box || box.querySelector('.vxp-vimeo-fallback')) return;
+      var a = document.createElement('a');
+      a.className = 'vxp-vimeo-fallback';
+      a.href = src || 'https://vimeo.com/vexvisuals';
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = 'Open this reel on Vimeo';
+      a.style.cssText = 'display:flex;align-items:center;justify-content:center;position:absolute;inset:0;background:#0b0b0c;color:#f4efe9;font:600 12px ui-monospace,monospace;letter-spacing:.08em;text-decoration:underline';
+      box.appendChild(a);
+    }, 7000);
+  }
+  var mo = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      Array.prototype.forEach.call(m.addedNodes || [], function (n) {
+        if (n.tagName === 'IFRAME') guardFrame(n);
+        else if (n.querySelectorAll) Array.prototype.forEach.call(n.querySelectorAll('iframe'), guardFrame);
+      });
+    });
+  });
+  document.addEventListener('DOMContentLoaded', function () {
+    mo.observe(document.body, { childList: true, subtree: true });
+    Array.prototype.forEach.call(document.querySelectorAll('iframe'), guardFrame);
+  });
+})();
+</script>
+</body>
+</html>
